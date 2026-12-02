@@ -1,0 +1,103 @@
+# Piano Oefenmaatje: stappenplan en logboek
+
+Dit bestand houdt bij wat we bouwen, waarom, en wat er nog komt.
+Claude werkt het bij met elke verandering aan de app.
+
+## In het kort
+
+| Wat | Waar |
+|---|---|
+| De app (voor de iPad) | https://nayaworkspixel.github.io/Piano/ |
+| Openen met de Roland-kabel | in de app **Web MIDI Browser** (gratis, App Store) |
+| Openen met de microfoon | in **Safari**, eventueel als icoontje op het beginscherm |
+| Bestanden van de app | https://github.com/nayaworkspixel/Piano |
+| Geprint pianoboekje (oud) | in Claude, vastgezet in de zijbalk: "Pianotoetsen poster" |
+| Voortgang en opnames | staan op de iPad zelf (niet op GitHub) |
+
+**Updates:** Claude zet nieuwe versies zelf in deze map. De app kijkt bij elke keer openen
+of er een nieuwe versie is en ververst zichzelf. Je hoeft niets te doen.
+
+**De kabel:** Safari op de iPad kan geen MIDI-kabel lezen (keuze van Apple).
+Met de kabel werkt de app alleen in Web MIDI Browser, of later in een eigen iPad-app via de MacBook.
+
+**Aansluiten:** Roland UM-ONE, schuifje op **TAB**, stekker **IN** in **MIDI OUT** van de piano,
+USB in de iPad. Bovenaan de app staat dan "Piano verbonden: UM-ONE".
+
+## Stappenplan
+
+### Klaar
+- [x] Lesstof van de briefjes van de leraar overgenomen en gecontroleerd
+- [x] Geprint pianoboekje (zwart-wit), met lessen, thuisoefeningen en een bundel voor papa
+- [x] App die meeluistert: groen bij een goede toets, rood bij een foute
+- [x] Luisteren via de Roland-kabel (Web MIDI Browser) en via de microfoon (Safari)
+- [x] Voortgang per les, met een verslag voor Claude ("waar gaat het mis")
+- [x] Opnemen via de kabel: vrij spelen en elk liedje, terugluisteren, opname naar Claude sturen
+- [x] Twee handen (les 4) en tien toetsen met vingernummers (les 6)
+- [x] Notenbalk met en zonder letters, en de oefening "Noten lezen"
+- [x] De hele vlooienmars, in delen en in één keer
+- [x] Vast scherm: het pianootje blijft altijd in beeld
+- [x] Letters op de toetsen aan en uit
+- [x] Vrolijk beginscherm met een kleur per les en een knop "Verder"
+- [x] Vast adres, eigen icoon en automatisch verversen
+- [x] Claude kan zelf updates op GitHub zetten
+
+### Volgende stappen (ideeën, nog te kiezen)
+- [ ] Nieuwe lessen toevoegen zodra de leraar nieuwe stof geeft
+- [ ] Ritme meten: te snel, te traag of gelijk spelen (de kabel slaat de tijd al op)
+- [ ] Extra oefeningen voor plekken waar het vaak misgaat (op basis van het verslag)
+- [ ] Eigen iPad-app via de MacBook, zodat de kabel werkt met een eigen icoon
+- [ ] Opnemen met de microfoon (echt geluid), voor Safari
+- [ ] Stoomboot voor papa met de begeleiding van de linkerhand (C en G) in de app
+
+## Logboek
+
+### 31 oktober 2026
+- Eerste briefje: de noten C tot B, met de groepjes van 2 en 3 zwarte toetsen.
+- Printblad "Waar wonen de noten" gemaakt. Begin van het pianoboekje.
+- Les 2-briefje: Slaap kindje slaap. Do-re-mi omgezet naar C-D-E.
+
+### 3 november 2026
+- Thuisoefening Vader Jacob. Bundel "Thuis oefenen" aangemaakt.
+
+### 5 november 2026
+- Les 2: het hele Slaap kindje en Sinterklaas kapoentje. Stickers van de toetsen gehaald.
+- Bundel "Papa": Zie ginds komt de stoomboot (linkerhand C en G, en de melodie).
+
+### 8 november 2026
+- Thuisoefening Happy birthday, met de lage tonen links van de C.
+
+### 13 november 2026
+- Les 3: Jingle bells (Engels en Nederlands).
+- Alle bladen geschikt gemaakt voor de zwart-witprinter.
+
+### 19 en 20 november 2026
+- Les 4: twee handen. Eerst beide duimen op de C, daarna links op C en rechts op D.
+- Bundel "Twee handen" naast de oorspronkelijke bladen met één hand.
+- Les 5: de zwarte toetsen en de vlooienmars. Gecontroleerd met de video van de les.
+
+### 28 november 2026
+- Alle bladen nagekeken. Jingle bells verbeterd (regel 4: E D D E D G).
+- Overstap van printen naar een app op de iPad.
+- Binnen Claude mag een app geen kabel of microfoon gebruiken, daarom komt de app op GitHub.
+- GitHub-account nayaworkspixel en de map Piano aangemaakt. App voor het eerst online.
+- Microfoonherkenning voor Safari gerepareerd en getest met het geluid van de lesvideo.
+
+### 29 november 2026
+- Web MIDI Browser geïnstalleerd. De Roland UM-ONE werkt (schuifje op TAB).
+- Groen en rood alleen op de toetsen, niet meer op het hele scherm.
+- Opnemen via de kabel toegevoegd.
+- Jingle bells NL uit de app gehaald.
+- Les 6: tien toetsen (linkerduim D, rechterduim E), met vingernummers bij elke noot.
+- App per les ingedeeld. De knop "Speel voor" stopt nu als je iets anders kiest.
+- Notenbalk en de oefening "Noten lezen" toegevoegd.
+
+### 1 december 2026
+- De hele vlooienmars in de app: deel 1, deel 2, middenstuk, wissel, slot en helemaal.
+
+### 2 december 2026
+- GitHub gekoppeld aan Claude. Claude zet updates nu zelf online.
+- Het pianootje blijft op zijn plek, ook als er een tip verschijnt.
+- Knop "Letters op toetsen: aan/uit".
+- Vast adres https://nayaworkspixel.github.io/Piano/, met een eigen icoon en automatisch verversen.
+- Vrolijk beginscherm: begroeting, een kleur per les en een knop "Verder".
+- Dit logboek aangemaakt.
