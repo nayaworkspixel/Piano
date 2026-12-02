@@ -582,7 +582,7 @@ function playHTML(){
   else if(mic.on)h+='<span>Ik luister</span><div class="meter"><i id="lv"></i></div><span class="note" id="live">Stil…</span>'+heard;
   else{h+=navigator.requestMIDIAccess?'<button class="btn brass" data-act="midi">Piano via kabel</button><button class="btn alt" data-act="mic">Microfoon</button>':'<button class="btn brass" data-act="mic">Start luisteren</button>';
     var msg={nomidi:'Deze browser kan de kabel niet lezen. Open de app in de app Web MIDI Browser, of kies Microfoon.',none:'Geen piano gevonden. Zit de kabel in de piano en de iPad, en staat de piano aan?',denied:'De kabel mag niet gebruikt worden. Sta MIDI toe en probeer opnieuw.'}[midiIn.err]||
-      (mic.err==='denied'?'De microfoon mag niet. Zet hem aan bij Instellingen, Safari, Microfoon.':mic.err==='nomic'?'Geen microfoon hier. Tik op de toetsen hieronder om te testen.':(navigator.requestMIDIAccess?'Met de kabel hoort de app elke toets precies.':'Zet de iPad bij de piano en tik op Start luisteren.'));
+      ((mic.err==='denied'||mic.err==='nomic')&&navigator.requestMIDIAccess?'In deze app werkt de microfoon niet. Gebruik de Roland-kabel, of open de app in Safari om met de microfoon te oefenen.':mic.err==='denied'?'De microfoon mag niet. Zet hem aan bij Instellingen, Safari, Microfoon, en tik dan opnieuw op Start luisteren.':mic.err==='nomic'?'Geen microfoon hier. Tik op de toetsen hieronder om te testen.':(navigator.requestMIDIAccess?'Met de kabel hoort de app elke toets precies.':'Zet de iPad bij de piano en tik op Start luisteren.'));
     h+='<span class="note">'+msg+'</span>';}
   h+='</div>';
   var stf=store.staff||'letters';
@@ -708,7 +708,7 @@ document.addEventListener('click',function(e){
 });
 render();
 if(navigator.requestMIDIAccess)startMidi();
-var APP_VERSION='2026-12-02e';
+var APP_VERSION='2026-12-02f';
 function checkUpdate(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(j&&j.v&&j.v!==APP_VERSION&&!(view.screen==='play'&&!view.done)&&!view.train&&!rec.on)location.replace(location.pathname+'?v='+encodeURIComponent(j.v));}).catch(function(){});}
 checkUpdate();document.addEventListener('visibilitychange',function(){if(!document.hidden)checkUpdate();});
