@@ -46,6 +46,7 @@ USB in de iPad. Bovenaan de app staat dan "Piano verbonden: UM-ONE".
 - [x] Naam Yavuz (aan te passen bij Voortgang, handig voor later verkopen)
 
 ### Volgende stappen (ideeën, nog te kiezen)
+- [ ] Microfoon bij de les betrouwbaar maken (open punt van 2 dec)
 - [ ] Nieuwe lessen toevoegen zodra de leraar nieuwe stof geeft
 - [ ] Ritme meten: te snel, te traag of gelijk spelen (de kabel slaat de tijd al op)
 - [ ] Extra oefeningen voor plekken waar het vaak misgaat (op basis van het verslag)
@@ -115,3 +116,4 @@ USB in de iPad. Bovenaan de app staat dan "Piano verbonden: UM-ONE".
 - Melding 'Piano verbonden: Session 1' gerepareerd: de app telt alleen nog echte kabels (zoals de UM-ONE) als verbonden.
 - Duidelijke melding als de microfoon niet werkt in Web MIDI Browser: daar werkt alleen de kabel, de microfoon werkt in Safari.
 - Na een tik op Microfoon toont de app nu de microfoon-melding in plaats van 'Geen piano gevonden'.
+- Bij de pianoles (2 dec) werkte de app niet goed: zonder kabel bleef hij hangen, en de microfoon werkte niet in Web MIDI Browser. Nog open: samen uitzoeken (filmpje van de les helpt).
