@@ -40,6 +40,10 @@ USB in de iPad. Bovenaan de app staat dan "Piano verbonden: UM-ONE".
 - [x] Vrolijk beginscherm met een kleur per les en een knop "Verder"
 - [x] Vast adres, eigen icoon en automatisch verversen
 - [x] Claude kan zelf updates op GitHub zetten
+- [x] Dagtraining: 6 stapjes, 15 tot 20 minuten, met pauzes en een ster per dag
+- [x] Tabbladen per les op het beginscherm
+- [x] Voortgang per week (dagen, minuten, % goed)
+- [x] Naam Yavuz (aan te passen bij Voortgang, handig voor later verkopen)
 
 ### Volgende stappen (ideeën, nog te kiezen)
 - [ ] Nieuwe lessen toevoegen zodra de leraar nieuwe stof geeft
@@ -47,6 +51,7 @@ USB in de iPad. Bovenaan de app staat dan "Piano verbonden: UM-ONE".
 - [ ] Extra oefeningen voor plekken waar het vaak misgaat (op basis van het verslag)
 - [ ] Eigen iPad-app via de MacBook, zodat de kabel werkt met een eigen icoon
 - [ ] Opnemen met de microfoon (echt geluid), voor Safari
+- [ ] App klaarmaken voor verkoop aan anderen (eigen naam, eigen lessen, zonder Claude-verslag)
 - [ ] Stoomboot voor papa met de begeleiding van de linkerhand (C en G) in de app
 
 ## Logboek
@@ -101,3 +106,9 @@ USB in de iPad. Bovenaan de app staat dan "Piano verbonden: UM-ONE".
 - Vast adres https://nayaworkspixel.github.io/Piano/, met een eigen icoon en automatisch verversen.
 - Vrolijk beginscherm: begroeting, een kleur per les en een knop "Verder".
 - Dit logboek aangemaakt.
+- Dagtraining toegevoegd: opwarmen, noten lezen, liedje van de les, vlooienmars, lastige plek, kies zelf.
+  Klok loopt mee, minimaal 15 en maximaal 20 minuten, 20 seconden pauze tussen de stappen, ster per dag in de week.
+  De app kiest elke dag andere liedjes en zoekt zelf de lastigste plek uit de vorige keren.
+- Naam van de zoon: Yavuz (de naam blijft aan te passen, voor als de app later verkocht wordt).
+- Beginscherm met tabbladen per les, zodat niet alles door elkaar staat.
+- Voortgang per week toegevoegd, ook in het verslag voor Claude.

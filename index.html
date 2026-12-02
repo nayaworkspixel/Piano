@@ -108,6 +108,28 @@ textarea{width:100%;box-sizing:border-box;min-height:180px;font-family:ui-monosp
 .note{font-size:16px;color:var(--muted);line-height:1.4}
 .warn{background:#FFF4DB;border:2px solid var(--brass);border-radius:14px;padding:12px 14px;font-size:17px;line-height:1.4}
 input[type=text]{font-family:inherit;font-size:18px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;width:160px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;-webkit-overflow-scrolling:touch}
+.tab{flex-shrink:0;border:3px solid var(--line);background:#fff;border-radius:16px;padding:8px 14px;font-size:18px;font-weight:600;display:flex;align-items:center;gap:8px;min-height:52px}
+.tab .gnum{min-width:32px;height:32px;border-radius:10px;font-size:17px}
+.day{background:#fff;border:3px solid #7B5BD6;border-radius:24px;padding:16px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.day h2{font-size:26px;color:#45308F}
+.week{display:flex;gap:6px;flex-wrap:wrap}
+.week span{display:flex;flex-direction:column;align-items:center;font-size:13px;color:var(--muted);gap:2px}
+.week i{width:30px;height:30px;box-sizing:border-box;border-radius:15px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16px;color:#fff}
+.week i.on{background:#F2B33D;border-color:#F2B33D}
+.week i.today{border-color:#7B5BD6;border-width:3px}
+.path{display:flex;gap:4px;align-items:flex-start;overflow-x:auto;padding:6px 0}
+.pstep{flex:1;min-width:88px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:15px;color:var(--muted);position:relative}
+.pstep .c{width:52px;height:52px;box-sizing:border-box;border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;border:3px solid var(--line);background:#fff;color:var(--muted);position:relative;z-index:1}
+.pstep.done .c{color:#fff}
+.pstep.cur .c{box-shadow:0 0 0 6px rgba(242,179,61,.45)}
+.pstep.cur{color:var(--ink);font-weight:600}
+.pstep:not(:last-child)::after{content:'';position:absolute;top:24px;left:calc(50% + 30px);right:calc(-50% + 30px);height:4px;background:var(--line);border-radius:2px}
+.tline{display:flex;align-items:center;gap:12px;font-size:17px;color:#45308F;font-weight:500;flex-wrap:wrap}
+.tline .bar{flex:1;min-width:80px}
+.tline .bar i{background:#7B5BD6}
+.pause{background:#E5F5F7;border:2px solid #2E9AA8;border-radius:16px;padding:12px 16px;font-size:19px;color:#155760}
+.pause b{font-size:21px}
 @media (prefers-reduced-motion:reduce){.flash,.meter i,.bar i{transition:none}}
 </style>
 </head>
@@ -212,8 +234,9 @@ function stepLabel(st){return st.m.map(nm).join('+');}
 
 /* ---------- Opslag (alleen op deze iPad) ---------- */
 var KEY='pianomaatje.v1';
-var store={profiles:{a:{name:'Zoon',runs:[]},b:{name:'Papa',runs:[]}},cur:'a',strict:'normaal'};
+var store={profiles:{a:{name:'Yavuz',runs:[]},b:{name:'Papa',runs:[]}},cur:'a',strict:'normaal'};
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.profiles)store=p;}}catch(e){}
+if(store.profiles.a&&store.profiles.a.name==='Zoon')store.profiles.a.name='Yavuz';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
 function prof(){return store.profiles[store.cur];}
 
@@ -343,8 +366,8 @@ function played(m,fromMidi){
 
 /* ---------- Oefenen ---------- */
 var view={screen:'home',song:null,i:0,miss:{},mistakes:[],done:false,heard:'',start:0,result:null,demo:false};
-function openSong(id){stopAudio();var S0=songById(id);if(S0.read){var pool=S0.read.split(' ').map(midi),prev=-1;S0.steps=[];for(var q=0;q<12;q++){var m;do{m=pool[Math.floor(Math.random()*pool.length)];}while(m===prev&&pool.length>1);prev=m;var hd=m<=62?'L':'R';S0.steps.push({m:[m],syl:'',row:0,hand:hd,f:FING[hd][m]||0});}}
-  view={screen:'play',song:songById(id),i:0,miss:{},mistakes:[],done:false,heard:'',start:Date.now(),result:null,demo:false,take:{on:true,start:performance.now(),notes:[],open:{}}};render();}
+function openSong(id,train){stopAudio();var S0=songById(id);if(S0.read){var pool=S0.read.split(' ').map(midi),prev=-1;S0.steps=[];for(var q=0;q<12;q++){var m;do{m=pool[Math.floor(Math.random()*pool.length)];}while(m===prev&&pool.length>1);prev=m;var hd=m<=62?'L':'R';S0.steps.push({m:[m],syl:'',row:0,hand:hd,f:FING[hd][m]||0});}}
+  view={screen:'play',song:songById(id),i:0,miss:{},mistakes:[],done:false,heard:'',start:Date.now(),result:null,demo:false,train:!!train,take:{on:true,start:performance.now(),notes:[],open:{}}};render();}
 function judge(good,label,ms){
   var st=view.song.steps[view.i];
   view.heard=label;view.fb={ms:(ms&&ms.length?ms:st.m).slice(),good:good,until:performance.now()+650};
@@ -357,6 +380,7 @@ function finish(){
   var s=view.song,n=s.steps.length,wrongSteps=Object.keys(view.miss).length;
   view.take.on=false;var take=view.take.notes.length?view.take.notes.slice(0,1500):null;
   var run={song:s.id,date:new Date().toISOString(),total:n,firstTry:n-wrongSteps,secs:Math.round((Date.now()-view.start)/1000),mistakes:view.mistakes.slice(0,200),take:take};
+  if(view.train){var T0=trainT();if(T0){T0.rounds++;}}
   var R=prof().runs;R.push(run);if(R.length>400)R.shift();R.slice(0,-30).forEach(function(x){delete x.take;});save();
   view.done=true;view.result=run;render();
 }
@@ -368,6 +392,72 @@ function demo(){
       playback.timers.push(setTimeout(function(){if(view.song!==s||!view.demo)return;var el=document.querySelector('[data-k="'+k+'"]');document.querySelectorAll('.chip.cur').forEach(function(x){x.classList.remove('cur');});if(el){el.classList.add('cur');}hilite(st.m,'demo');},50+k*gap*1000));});
     playback.timers.push(setTimeout(function(){if(view.song!==s)return;view.demo=false;mic.paused=false;mic.last=performance.now();render();},(s.steps.length*gap+0.6)*1000));};
   if(c.resume)c.resume().then(go,go);else go();
+}
+/* ---------- Dagtraining: 6 stapjes, 15 tot 20 minuten ---------- */
+var TCOL=['#3B7BD6','#D9558E','#2FA36B','#E07A3E','#E0434A','#7B5BD6','#E3A21A'];
+var TTIP={warm:'Duim, wijsvinger, middelvinger. Rustig en gelijk spelen.',lees:'Kijk goed naar de noot en zoek dan de toets.',nieuw:'Tik eerst op Speel voor en luister goed.',vlo:'Zwarte toetsen! Eerst langzaam, dan sneller.',lastig:'Hier ging het vorige keer mis. Langzaam is helemaal goed.',zelf:'Jij mag kiezen!',bonus:'Nog even door, je bent er bijna.'};
+var BREAKS=['Schud je handen los, alsof ze nat zijn.','Rek je armen hoog naar het plafond.','Maak een vuist en doe hem weer open. Vijf keer!','Draai je schouders rond, naar achter.','Haal diep adem en blaas langzaam uit.','Wiebel met al je tien vingers.'];
+var MIN=6e4,TMIN=15*MIN,TMAX=20*MIN;
+function pad(n){return ('0'+n).slice(-2);}
+function dkey(d){d=d||new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function dnum(){var d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);}
+function fmt(ms){var x=Math.floor(ms/1000);return Math.floor(x/60)+':'+pad(x%60);}
+function pct(r){return r.firstTry/r.total;}
+function bestOf(id){var b=-1;prof().runs.forEach(function(x){if(x.song===id&&pct(x)>b)b=pct(x);});return b;}
+function buildPlan(){
+  var dn=dnum(),les6=['slaap-10','sint-10','jingle-10','jacob-10','hb-10'],vlo=['vlo1','vlo2','vlo3','vlo4','vlo5','vlo6','vlo7'];
+  var v=null;for(var i=0;i<vlo.length;i++)if(bestOf(vlo[i])<0.8){v=vlo[i];break;}if(!v)v=vlo[dn%vlo.length];
+  var s6=les6[dn%5],lees=['lees-1','lees-2','lees-3'][dn%3],used=['tien-warm',lees,s6,v],cand=[];
+  SONGS.forEach(function(x){if(x.read||x.group==='Papa'||x.id==='vlo7'||used.indexOf(x.id)>=0)return;var lr=lastRun(x.id);if(lr)cand.push([pct(lr),x.id]);});
+  cand.sort(function(a,b){return a[0]-b[0];});
+  var hard=cand.length&&cand[0][0]<0.95?cand[0][1]:les6[(dn+2)%5];
+  return [{kind:'warm',name:'Vingers wakker maken',song:'tien-warm',mins:2},{kind:'lees',name:'Noten-speurder',song:lees,mins:3},
+    {kind:'nieuw',name:'Liedje van de les',song:s6,mins:3},{kind:'vlo',name:'Vlooienmars',song:v,mins:4},
+    {kind:'lastig',name:'Lastige plek',song:hard,mins:3},{kind:'zelf',name:'Kies zelf!',song:null,mins:2,choices:['hb-10','jingle-10','sint-10','vlo1']}];
+}
+function trainT(){var T=prof().today;return T&&T.date===dkey()?T:null;}
+function startTrain(){var P=prof();if(!trainT())P.today={date:dkey(),plan:buildPlan(),k:0,used:0,stepUsed:0,rounds:0,done:false,brk:0};save();stopAudio();view={screen:'train',train:true};render();}
+function stepSong(id){var T=trainT();if(!T)return;var st=T.plan[T.k];if(!st.song)st.song=id;T.brk=0;save();openSong(st.song,true);}
+function nextStep(){var T=trainT();if(!T)return;T.k++;T.stepUsed=0;T.rounds=0;
+  if(T.used>=TMAX||(T.k>=T.plan.length&&T.used>=TMIN)){completeTrain();return;}
+  if(T.k>=T.plan.length){var mins=Math.max(1,Math.ceil((TMIN-T.used)/MIN));T.plan.push({kind:'bonus',name:'Bonusronde',song:T.plan[4].song||'jingle-10',mins:mins});}
+  T.brk=Date.now()+20000;save();stopAudio();view={screen:'train',train:true};render();}
+function completeTrain(){var T=trainT(),P=prof();if(!T)return;T.done=true;P.days=P.days||{};P.days[T.date]={mins:Math.max(1,Math.round(T.used/MIN)),steps:Math.min(T.k,T.plan.length)};save();stopAudio();view={screen:'train',train:true};render();}
+function streak(){var P=prof(),d=new Date(),n=0;P.days=P.days||{};if(!P.days[dkey(d)])d.setDate(d.getDate()-1);while(P.days[dkey(d)]){n++;d.setDate(d.getDate()-1);}return n;}
+function weekHTML(){var P=prof(),d=new Date(),wd=(d.getDay()+6)%7,h='<div class="week">';P.days=P.days||{};d.setDate(d.getDate()-wd);
+  ['ma','di','wo','do','vr','za','zo'].forEach(function(l,i){var on=!!P.days[dkey(d)];h+='<span><i class="'+(on?'on':'')+(i===wd?' today':'')+'">'+(on?'★':'')+'</i>'+l+'</span>';d.setDate(d.getDate()+1);});
+  return h+'</div>';}
+function brkText(T){var left=T.brk-Date.now();return left>0?'0:'+pad(Math.ceil(left/1000)):'Klaar? Druk op Start!';}
+setInterval(function(){var T=trainT();if(!T||T.done||!view.train||document.hidden)return;
+  var k=document.getElementById('brk');if(k)k.textContent=brkText(T);
+  if(!(view.screen==='play'||(view.screen==='train'&&T.brk>Date.now())))return;
+  T.used+=1000;if(view.screen==='play'&&!view.done)T.stepUsed+=1000;if(T.used%10000===0)save();
+  var e=document.getElementById('ttime');if(e)e.textContent=fmt(T.used);
+  var b=document.getElementById('tbar');if(b)b.style.width=Math.min(100,100*T.used/TMIN)+'%';
+},1000);
+var STICKER='<svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#FFE08A"></circle><circle cx="60" cy="60" r="56" fill="none" stroke="#F2B33D" stroke-width="6" stroke-dasharray="6 8"></circle><path d="M60 18l12.3 25 27.6 4-20 19.5 4.7 27.5L60 81l-24.6 13 4.7-27.5-20-19.5 27.6-4z" fill="#F2B33D" stroke="#B57A00" stroke-width="3" stroke-linejoin="round"></path><circle cx="51" cy="56" r="4" fill="#5A3E00"></circle><circle cx="69" cy="56" r="4" fill="#5A3E00"></circle><path d="M50 66 Q60 75 70 66" stroke="#5A3E00" stroke-width="4" fill="none" stroke-linecap="round"></path></svg>';
+function trainHTML(){
+  var T=trainT(),P=prof();if(!T){startTrain();return '';}
+  var h='<div class="top"><button class="btn alt" data-go="home">← Terug</button><h1 style="flex:1;font-size:26px;min-width:200px">Dagtraining van '+esc(P.name)+'</h1><span style="font-size:20px;color:#45308F"><b id="ttime">'+fmt(T.used)+'</b> · 15 tot 20 min</span></div>';
+  h+='<div class="bar" style="height:16px;border-radius:8px"><i id="tbar" style="background:#7B5BD6;width:'+Math.min(100,100*T.used/TMIN)+'%"></i></div>';
+  h+='<div class="panel"><div class="path">';
+  T.plan.forEach(function(x,i){var c=TCOL[i%TCOL.length],cls=(T.done||i<T.k)?'done':i===T.k?'cur':'';
+    h+='<div class="pstep '+cls+'"><span class="c" style="'+(cls?'border-color:'+c+';':'')+(cls==='done'?'background:'+c+';':cls==='cur'?'color:'+c+';':'')+'">'+(cls==='done'?'✓':(i+1))+'</span><span>'+esc(x.name)+'<br><span style="font-weight:400;color:var(--muted)">'+x.mins+' min</span></span></div>';});
+  h+='</div></div>';
+  if(T.done){var sk=streak();
+    h+='<div class="panel" style="align-items:center;text-align:center;border-color:#F2B33D;background:#FFF8E1">'+STICKER+'<h2 style="font-size:34px;color:#5A3E00">Klaar voor vandaag, '+esc(P.name)+'!</h2><div style="font-size:22px">Je hebt '+P.days[T.date].mins+' minuten geoefend.</div>'+(sk>1?'<div style="font-size:22px;font-weight:600;color:#6B4A00">'+sk+' dagen op rij!</div>':'')+weekHTML()+'<button class="btn brass" data-go="home">Naar het begin</button></div>';
+    return h;}
+  var st=T.plan[T.k],c=TCOL[T.k%TCOL.length],song=st.song&&songById(st.song);
+  if(T.brk)h+='<div class="pause"><b>Even pauze!</b> '+BREAKS[T.k%BREAKS.length]+' <b id="brk">'+brkText(T)+'</b></div>';
+  h+='<div class="panel" style="border:3px solid '+c+';align-items:center;text-align:center;gap:12px;flex:1;justify-content:center">';
+  h+='<div style="font-size:19px;color:'+c+';font-weight:600">Stap '+(T.k+1)+' van '+T.plan.length+'</div><h2 style="font-size:34px">'+esc(st.name)+'</h2>';
+  if(song)h+='<div style="font-size:24px">'+esc(song.title)+'</div>';
+  h+='<p class="note" style="margin:0;font-size:19px">'+TTIP[st.kind]+'</p>';
+  if(st.kind==='lastig'&&song){var lr=lastRun(song.id),w=lr?weakList(lr.mistakes,song)[0]:null;if(w)h+='<p class="note" style="margin:0;font-size:18px">Vorige keer: regel '+w.row+', moest <b>'+esc(w.exp)+'</b> zijn.</p>';}
+  if(song)h+='<button class="btn" style="background:'+c+';font-size:24px;padding:16px 40px" data-tsong="'+st.song+'">▶ Start</button>';
+  else{h+='<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">';st.choices.forEach(function(id){h+='<button class="btn" style="background:'+c+'" data-tsong="'+id+'">'+esc(songById(id).title)+'</button>';});h+='</div>';}
+  h+='</div>';
+  return h;
 }
 function stars(p){return p>=0.9?'★★★':p>=0.7?'★★☆':'★☆☆';}
 
@@ -411,6 +501,7 @@ function render(){
   if(view.screen==='home')app.innerHTML=homeHTML();
   else if(view.screen==='stats')app.innerHTML=statsHTML();
   else if(view.screen==='rec')app.innerHTML=recHTML();
+  else if(view.screen==='train')app.innerHTML=trainHTML();
   else app.innerHTML=view.done?resultHTML():playHTML();
   app.className='wrap'+(view.screen==='play'&&!view.done?' playing':'');
   if(view.screen==='play'&&!view.done){hilite(view.song.read?[]:view.song.steps[view.i].m,'exp');
@@ -442,19 +533,27 @@ function gi(g){for(var i=0;i<GROUPS.length;i++)if(GROUPS[i][0]===g)return i;retu
 function lastRun(id){var r=prof().runs.filter(function(x){return x.song===id;});return r[r.length-1];}
 function homeHTML(){
   var P0=prof(),lastAny=P0.runs.length?P0.runs[P0.runs.length-1]:null,ls=lastAny?songById(lastAny.song):null;
-  var h='<div class="top"><div class="brand">Piano Oefenmaatje</div>';
+  var TD=trainT(),h='<div class="top"><div class="brand">Piano Oefenmaatje</div>';
   Object.keys(store.profiles).forEach(function(k){h+='<button class="pill'+(store.cur===k?' on':'')+'" data-prof="'+k+'">'+esc(store.profiles[k].name)+'</button>';});
   h+='<button class="pill" data-go="rec">● Opnemen</button><button class="pill" data-go="stats">Voortgang</button></div>';
   h+='<div class="hello"><svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><circle cx="20" cy="40" r="10" fill="#F2B33D"></circle><rect x="27" y="8" width="5" height="33" rx="2" fill="#F2B33D"></rect><path d="M32 8 Q44 12 44 24" stroke="#F2B33D" stroke-width="5" fill="none" stroke-linecap="round"></path></svg>'+
-    '<div><h1>Hoi '+esc(P0.name)+'!</h1><p>Wat gaan we vandaag spelen?</p></div>'+
-    (ls&&!ls.read?'<button class="cont" data-song="'+ls.id+'">▶ Verder: '+esc(ls.title)+'</button>':'')+'</div>';
+    '<div><h1>Hoi '+esc(P0.name)+'!</h1><p>'+(TD&&TD.done?'Goed gedaan vandaag! Wil je nog meer spelen?':'Klaar voor je dagtraining?')+'</p></div>'+
+    (TD&&TD.done&&ls&&!ls.read?'<button class="cont" data-song="'+ls.id+'">▶ Verder: '+esc(ls.title)+'</button>':'')+'</div>';
+  h+='<div class="day"><svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="24" fill="#EFE8FF"></circle><path d="M27 10l5 10.5 11.5 1.7-8.3 8 2 11.3L27 36l-10.2 5.5 2-11.3-8.3-8L22 20.5z" fill="#7B5BD6"></path></svg>'+
+    '<div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:8px"><h2>Dagtraining</h2><p class="note" style="margin:0;font-size:17px">'+(TD&&TD.done?'Vandaag gedaan! Morgen weer een ster.':'6 stapjes · 15 tot 20 minuten')+'</p>'+weekHTML()+'</div>'+
+    '<button class="cont" style="background:'+(TD&&TD.done?'#F2B33D;color:#5A3E00':'#7B5BD6')+'" data-act="train">'+(TD&&TD.done?'★ Gedaan':TD?'▶ Verder: stap '+(TD.k+1)+' van '+TD.plan.length:'▶ Start')+'</button></div>';
   if(midiIn.on)h+='<div class="warn" style="background:#DDF3E6;border-color:#22A55F">Piano verbonden: '+esc(midiIn.names)+'. Kies een liedje en speel maar.</div>';
   else if(navigator.requestMIDIAccess)h+='<div class="warn">De app zoekt de piano… '+(midiIn.err==='none'?'Nog niets gevonden. Zit de kabel goed en staat de piano aan?':'')+'</div>';
   else if(!(window.isSecureContext&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))
     h+='<div class="warn">Hier kan de app niet naar de piano luisteren. Open hem op de iPad in de app Web MIDI Browser, met de Roland-kabel aan de piano. Hier kun je wel alles bekijken en testen door op de toetsen te tikken.</div>';
   var PAL={'Les 2':['#E3F0FF','#3B7BD6','#1D4E91'],'Les 3':['#E2F6EC','#2FA36B','#155B35'],'Les 4':['#EFE8FF','#7B5BD6','#45308F'],'Les 5':['#FFE9DC','#E07A3E','#8A3B10'],
     'Les 6':['#FFF4CC','#E3A21A','#6B4A00'],'Noten lezen':['#FDE6F0','#D9558E','#86214F'],'Thuis oefenen':['#E5F5F7','#2E9AA8','#155760'],'Papa':['#EEEFF3','#7A8194','#3B4152']};
-  GROUPS.forEach(function(G){var g=G[0],c=PAL[g]||['#fff','#B8BFCC','#1B2236'],num=/^Les (\d)/.exec(g);
+  var sel=store.tab;if(!GROUPS.some(function(G){return G[0]===sel;}))sel='Les 6';
+  var ICON=function(g){var nn=/^Les (\d)/.exec(g);return nn?nn[1]:(g==='Papa'?'P':g==='Noten lezen'?'♪':'⌂');};
+  h+='<div class="tabs" role="tablist">';GROUPS.forEach(function(G){var g=G[0],c=PAL[g]||['#fff','#B8BFCC','#1B2236'],on=g===sel;
+    h+='<button class="tab" role="tab" aria-selected="'+on+'" data-tab="'+g+'" style="'+(on?'background:'+c[0]+';border-color:'+c[1]+';color:'+c[2]:'')+'"><span class="gnum" style="background:'+c[1]+';color:#fff">'+ICON(g)+'</span>'+(/^Les/.test(g)?g:g==='Thuis oefenen'?'Thuis':g)+'</button>';});
+  h+='</div>';
+  GROUPS.filter(function(G){return G[0]===sel;}).forEach(function(G){var g=G[0],c=PAL[g]||['#fff','#B8BFCC','#1B2236'],num=/^Les (\d)/.exec(g);
     h+='<section class="group"><div class="gh"><span class="gnum" style="background:'+c[1]+';color:#fff">'+(num?num[1]:(g==='Papa'?'P':g==='Noten lezen'?'♪':'⌂'))+'</span><h2 style="color:'+c[2]+'">'+g+(G[1]?' <span style="font-weight:400">· '+G[1]+'</span>':'')+'</h2></div><div class="grid">';
     SONGS.filter(function(s){return s.group===g;}).forEach(function(s){s._c=c;
       var lr=lastRun(s.id),info=lr?stars(lr.firstTry/lr.total)+' · laatst '+Math.round(100*lr.firstTry/lr.total)+'% goed':'nog niet gespeeld';
@@ -469,6 +568,7 @@ function playHTML(){
     '<button class="btn alt" data-act="demo">'+(view.demo?'■ Stop':'Speel voor')+'</button>'+
     '<button class="btn alt" data-act="keyletters">'+(store.keyLetters===false?'Letters op toetsen: uit':'Letters op toetsen: aan')+'</button>'+
     '<button class="btn alt" data-act="restart">Opnieuw</button></div>';
+  var TP=view.train&&trainT();if(TP&&!TP.done)h+='<div class="tline"><span>Dagtraining · stap '+(TP.k+1)+' van '+TP.plan.length+': '+esc(TP.plan[TP.k].name)+'</span><div class="bar"><i id="tbar" style="width:'+Math.min(100,100*TP.used/TMIN)+'%"></i></div><b id="ttime">'+fmt(TP.used)+'</b></div>';
   h+='<div class="bar"><i style="width:'+(100*view.i/n)+'%"></i></div>';
   h+='<div class="stage"><div class="now">';
   if(st.hand)h+='<div class="hand '+st.hand+'">'+st.hand+'</div>';
@@ -503,12 +603,21 @@ function weakList(mistakes,song){
   return Object.keys(by).map(function(i){var st=song.steps[i],g=by[i].got,top=Object.keys(g).sort(function(a,b){return g[b]-g[a];})[0];
     return {i:+i,n:by[i].n,exp:stepLabel(st),got:top,syl:st.syl,row:st.row+1};}).sort(function(a,b){return b.n-a.n;});
 }
+function tButtons(r){
+  var T=view.train&&trainT();
+  if(!T||T.done)return '<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><button class="btn brass" data-act="restart">Nog een keer</button>'+(r.take?'<button class="btn alt" data-act="listen">Luister terug</button>':'')+'<button class="btn alt" data-go="home">Ander liedje</button></div>';
+  var st=T.plan[T.k],left=st.mins*MIN-T.stepUsed,over=T.used>=TMAX,sd=left<=0||T.rounds>=4,msg,b;
+  if(over){msg='Je hebt 20 minuten geoefend. Super!';b='<button class="btn brass" data-act="tdone">★ Afronden</button>';}
+  else if(sd){msg='Stap '+(T.k+1)+' klaar!';b='<button class="btn brass" data-act="tnext">Volgende stap →</button><button class="btn alt" data-act="restart">Nog een keer</button>';}
+  else{msg='Nog '+Math.ceil(left/MIN)+' min in deze stap.';b='<button class="btn brass" data-act="restart">Nog een rondje</button><button class="btn alt" data-act="tnext">Volgende stap</button>';}
+  return '<div style="font-size:21px;font-weight:600;color:#45308F">'+msg+'</div><div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">'+b+(r.take?'<button class="btn alt" data-act="listen">Luister terug</button>':'')+'</div>';
+}
 function resultHTML(){
   var r=view.result,s=view.song,p=r.firstTry/r.total,w=weakList(r.mistakes,s).slice(0,6);
   var h='<div class="top"><button class="btn alt" data-go="home">← Terug</button><h1 style="flex:1;font-size:26px">'+esc(s.title)+'</h1></div>';
   h+='<div class="panel" style="align-items:center;text-align:center"><div class="big">'+stars(p)+'</div><div style="font-size:24px">'+r.firstTry+' van de '+r.total+' noten in één keer goed</div><div class="note">'+r.secs+' seconden</div>'+
-    '<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><button class="btn brass" data-act="restart">Nog een keer</button>'+(r.take?'<button class="btn alt" data-act="listen">Luister terug</button>':'')+'<button class="btn alt" data-go="home">Ander liedje</button></div></div>';
-  if(r.take)h+='<div class="panel"><h2 style="font-size:22px">Opname voor Claude</h2><p class="note" style="margin:0">Hierin staat elke toets met tijd. Plak het in de chat, dan zie ik ook het ritme.</p><textarea id="rep" readonly>'+esc(recText({notes:r.take,dur:r.secs*1000},s.title+' · '+prof().name))+'</textarea><div><button class="btn brass" data-act="copy">Kopieer opname</button> <span class="note" id="copied"></span></div></div>';
+    tButtons(r)+'</div>';
+  if(r.take&&!view.train)h+='<div class="panel"><h2 style="font-size:22px">Opname voor Claude</h2><p class="note" style="margin:0">Hierin staat elke toets met tijd. Plak het in de chat, dan zie ik ook het ritme.</p><textarea id="rep" readonly>'+esc(recText({notes:r.take,dur:r.secs*1000},s.title+' · '+prof().name))+'</textarea><div><button class="btn brass" data-act="copy">Kopieer opname</button> <span class="note" id="copied"></span></div></div>';
   if(w.length){h+='<div class="panel"><h2 style="font-size:22px">Hier ging het mis</h2><div class="weak">';
     w.forEach(function(x){h+='<div><span class="tag bad">regel '+x.row+(x.syl?' · '+esc(x.syl):'')+'</span> moest <b>'+esc(x.exp)+'</b> zijn, gespeeld: <b>'+esc(x.got)+'</b> <span class="note">('+x.n+'x)</span></div>';});
     h+='</div></div>';}
@@ -523,11 +632,26 @@ function report(){
     var all=[];last.forEach(function(x){all=all.concat(x.mistakes);});
     weakList(all,s).slice(0,4).forEach(function(x){lines.push('   - regel '+x.row+', noot '+(x.i+1)+(x.syl?' ("'+x.syl+'")':'')+': moet '+x.exp+', vaak '+x.got+' ('+x.n+'x)');});});
   if(lines.length===2)lines.push('Nog niets gespeeld.');
+  var WK=weeks();if(WK.length){lines.push('');lines.push('Per week:');WK.forEach(function(w){lines.push('   '+weekLabel(w)+': dagtraining '+w.days+'/7 dagen, '+w.mins+' min, '+w.runs+'x gespeeld, '+(w.tot?Math.round(100*w.good/w.tot):0)+'% goed in één keer');});}
+  var DY=P.days||{},dk=Object.keys(DY).sort().slice(-14);
+  if(dk.length){lines.push('');lines.push('Dagtraining (laatste dagen): '+dk.map(function(k){return k.slice(5)+' '+DY[k].mins+' min';}).join(', '));}
   return lines.join('\n');
 }
+function monday(d){d=new Date(d);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d;}
+function weeks(){var P=prof(),W={},DY=P.days||{};
+  function wk(d){var m=monday(d),k=dkey(m);return W[k]=W[k]||{start:m,days:0,mins:0,runs:0,good:0,tot:0,songs:{}};}
+  P.runs.forEach(function(r){var w=wk(r.date);w.runs++;w.good+=r.firstTry;w.tot+=r.total;w.songs[r.song]=1;});
+  Object.keys(DY).forEach(function(k){var w=wk(k+'T12:00:00');w.days++;w.mins+=DY[k].mins;});
+  return Object.keys(W).sort().reverse().slice(0,8).map(function(k){return W[k];});}
+function weekLabel(w){var e=new Date(w.start);e.setDate(e.getDate()+6);var o={day:'numeric',month:'short'};return w.start.toLocaleDateString('nl-NL',o)+' – '+e.toLocaleDateString('nl-NL',o);}
 function statsHTML(){
   var P=prof(),h='<div class="top"><button class="btn alt" data-go="home">← Terug</button><h1 style="flex:1;font-size:26px">Voortgang van '+esc(P.name)+'</h1></div>';
-  h+='<div class="panel"><table><tr><th>Liedje</th><th>Keer</th><th>Laatst</th><th>Beste</th><th>Lastigste plek</th></tr>';
+  var WK=weeks();
+  h+='<div class="panel"><h2 style="font-size:22px">Per week</h2><table><tr><th>Week</th><th>Dagtraining</th><th>Minuten</th><th>Keer gespeeld</th><th>Goed in één keer</th></tr>';
+  if(!WK.length)h+='<tr><td colspan="5">Nog niets geoefend.</td></tr>';
+  WK.forEach(function(w){h+='<tr><td>'+weekLabel(w)+'</td><td>'+w.days+' van 7 dagen</td><td>'+w.mins+'</td><td>'+w.runs+' ('+Object.keys(w.songs).length+' liedjes)</td><td>'+(w.tot?Math.round(100*w.good/w.tot)+'%':'–')+'</td></tr>';});
+  h+='</table></div>';
+  h+='<div class="panel"><h2 style="font-size:22px">Per liedje</h2><table><tr><th>Liedje</th><th>Keer</th><th>Laatst</th><th>Beste</th><th>Lastigste plek</th></tr>';
   var any=false;
   var lastG='';
   SONGS.slice().sort(function(a,b){return gi(a.group)-gi(b.group);}).forEach(function(s){var runs=P.runs.filter(function(x){return x.song===s.id;});if(!runs.length)return;any=true;
@@ -549,9 +673,11 @@ function statsHTML(){
 
 /* ---------- Tikken en knoppen ---------- */
 document.addEventListener('click',function(e){
-  var t=e.target.closest('[data-song],[data-go],[data-act],[data-prof],[data-strict],[data-staff],svg.kb rect');if(!t)return;
-  if(t.hasAttribute('data-song'))openSong(t.getAttribute('data-song'));
-  else if(t.hasAttribute('data-go')){stopPlay();if(rec.on&&t.getAttribute('data-go')!=='rec')rec.on=false;view.screen=t.getAttribute('data-go');view.done=false;view.delAsk=null;render();}
+  var t=e.target.closest('[data-tab],[data-tsong],[data-song],[data-go],[data-act],[data-prof],[data-strict],[data-staff],svg.kb rect');if(!t)return;
+  if(t.hasAttribute('data-tab')){store.tab=t.getAttribute('data-tab');save();render();}
+  else if(t.hasAttribute('data-tsong'))stepSong(t.getAttribute('data-tsong'));
+  else if(t.hasAttribute('data-song'))openSong(t.getAttribute('data-song'));
+  else if(t.hasAttribute('data-go')){stopPlay();if(rec.on&&t.getAttribute('data-go')!=='rec')rec.on=false;view.screen=t.getAttribute('data-go');view.done=false;view.train=false;view.delAsk=null;render();}
   else if(t.hasAttribute('data-prof')){store.cur=t.getAttribute('data-prof');save();render();}
   else if(t.hasAttribute('data-staff')){store.staff=t.getAttribute('data-staff');save();render();}
   else if(t.hasAttribute('data-strict')){store.strict=t.getAttribute('data-strict');save();render();}
@@ -563,7 +689,10 @@ document.addEventListener('click',function(e){
     if(a==='mic')startMic();
     if(a==='midi')startMidi();
     if(a==='demo')demo();
-    if(a==='restart')openSong(view.song.id);
+    if(a==='restart')openSong(view.song.id,view.train);
+    if(a==='train')startTrain();
+    if(a==='tnext')nextStep();
+    if(a==='tdone')completeTrain();
     if(a==='copy'){var ta=document.getElementById('rep'),done=function(ok){document.getElementById('copied').textContent=ok?'Gekopieerd':'Selecteer de tekst en kopieer hem zelf';};
       try{navigator.clipboard.writeText(ta.value).then(function(){done(true);},function(){ta.select();done(false);});}catch(x){ta.select();done(false);}}
     if(a==='recstart'){audio();rec={on:true,start:performance.now(),notes:[],open:{}};render();recTick();}
@@ -579,9 +708,9 @@ document.addEventListener('click',function(e){
 });
 render();
 if(navigator.requestMIDIAccess)startMidi();
-var APP_VERSION='2026-12-02c';
+var APP_VERSION='2026-12-02d';
 function checkUpdate(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
-  if(j&&j.v&&j.v!==APP_VERSION&&!(view.screen==='play'&&!view.done)&&!rec.on)location.replace(location.pathname+'?v='+encodeURIComponent(j.v));}).catch(function(){});}
+  if(j&&j.v&&j.v!==APP_VERSION&&!(view.screen==='play'&&!view.done)&&!view.train&&!rec.on)location.replace(location.pathname+'?v='+encodeURIComponent(j.v));}).catch(function(){});}
 checkUpdate();document.addEventListener('visibilitychange',function(){if(!document.hidden)checkUpdate();});
 window.addEventListener('pageshow',function(e){if(e.persisted)checkUpdate();});
 })();
