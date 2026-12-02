@@ -112,3 +112,4 @@ USB in de iPad. Bovenaan de app staat dan "Piano verbonden: UM-ONE".
 - Naam van de zoon: Yavuz (de naam blijft aan te passen, voor als de app later verkocht wordt).
 - Beginscherm met tabbladen per les, zodat niet alles door elkaar staat.
 - Voortgang per week toegevoegd, ook in het verslag voor Claude.
+- Melding 'Piano verbonden: Session 1' gerepareerd: de app telt alleen nog echte kabels (zoals de UM-ONE) als verbonden.

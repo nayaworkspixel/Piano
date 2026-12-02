@@ -316,7 +316,7 @@ var midiIn={on:false,err:'',held:[],names:''};
 function startMidi(){
   if(!navigator.requestMIDIAccess){midiIn.err='nomidi';render();return;}
   navigator.requestMIDIAccess().then(function(acc){
-    function hook(){var names=[];acc.inputs.forEach(function(inp){inp.onmidimessage=onMidi;names.push(inp.name);});
+    function hook(){var names=[];acc.inputs.forEach(function(inp){inp.onmidimessage=onMidi;if(!/^(Session|Network|Netwerk)\b/i.test(inp.name||''))names.push(inp.name);});
       midiIn.names=names.join(', ');midiIn.on=names.length>0;midiIn.err=names.length?'':'none';render();}
     acc.onstatechange=hook;hook();
   },function(){midiIn.err='denied';render();});
@@ -708,7 +708,7 @@ document.addEventListener('click',function(e){
 });
 render();
 if(navigator.requestMIDIAccess)startMidi();
-var APP_VERSION='2026-12-02d';
+var APP_VERSION='2026-12-02e';
 function checkUpdate(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(j&&j.v&&j.v!==APP_VERSION&&!(view.screen==='play'&&!view.done)&&!view.train&&!rec.on)location.replace(location.pathname+'?v='+encodeURIComponent(j.v));}).catch(function(){});}
 checkUpdate();document.addEventListener('visibilitychange',function(){if(!document.hidden)checkUpdate();});
