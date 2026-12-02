@@ -39,8 +39,15 @@ h1,h2,h3{margin:0;font-weight:600;text-wrap:balance}
 .group{display:flex;flex-direction:column;gap:10px}
 .group h2{font-size:20px;color:var(--muted);font-weight:500;letter-spacing:.02em}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.hello{background:#FFF3C9;border:3px solid #F2B33D;border-radius:24px;padding:16px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.hello h1{font-size:30px;color:#5A3E00}
+.hello p{margin:0;font-size:19px;color:#6B4A00}
+.cont{border:none;border-radius:20px;padding:14px 20px;font-size:21px;font-weight:600;background:#1B2236;color:#fff;display:flex;align-items:center;gap:12px;margin-left:auto;min-height:56px}
+.gh{display:flex;align-items:center;gap:10px}
+.gnum{min-width:44px;height:44px;padding:0 10px;box-sizing:border-box;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600}
 .song{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:104px}
 .song b{font-size:20px;font-weight:600}
+.song:active{transform:scale(.98)}
 .song small{font-size:15px;color:var(--muted)}
 .stars{font-size:15px;color:var(--brass-ink);font-weight:600}
 .keys-mini{display:flex;gap:3px;margin-top:auto}
@@ -434,19 +441,25 @@ function recHTML(){
 function gi(g){for(var i=0;i<GROUPS.length;i++)if(GROUPS[i][0]===g)return i;return 99;}
 function lastRun(id){var r=prof().runs.filter(function(x){return x.song===id;});return r[r.length-1];}
 function homeHTML(){
+  var P0=prof(),lastAny=P0.runs.length?P0.runs[P0.runs.length-1]:null,ls=lastAny?songById(lastAny.song):null;
   var h='<div class="top"><div class="brand">Piano Oefenmaatje</div>';
   Object.keys(store.profiles).forEach(function(k){h+='<button class="pill'+(store.cur===k?' on':'')+'" data-prof="'+k+'">'+esc(store.profiles[k].name)+'</button>';});
   h+='<button class="pill" data-go="rec">● Opnemen</button><button class="pill" data-go="stats">Voortgang</button></div>';
+  h+='<div class="hello"><svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><circle cx="20" cy="40" r="10" fill="#F2B33D"></circle><rect x="27" y="8" width="5" height="33" rx="2" fill="#F2B33D"></rect><path d="M32 8 Q44 12 44 24" stroke="#F2B33D" stroke-width="5" fill="none" stroke-linecap="round"></path></svg>'+
+    '<div><h1>Hoi '+esc(P0.name)+'!</h1><p>Wat gaan we vandaag spelen?</p></div>'+
+    (ls&&!ls.read?'<button class="cont" data-song="'+ls.id+'">▶ Verder: '+esc(ls.title)+'</button>':'')+'</div>';
   if(midiIn.on)h+='<div class="warn" style="background:#DDF3E6;border-color:#22A55F">Piano verbonden: '+esc(midiIn.names)+'. Kies een liedje en speel maar.</div>';
   else if(navigator.requestMIDIAccess)h+='<div class="warn">De app zoekt de piano… '+(midiIn.err==='none'?'Nog niets gevonden. Zit de kabel goed en staat de piano aan?':'')+'</div>';
   else if(!(window.isSecureContext&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))
     h+='<div class="warn">Hier kan de app niet naar de piano luisteren. Open hem op de iPad in de app Web MIDI Browser, met de Roland-kabel aan de piano. Hier kun je wel alles bekijken en testen door op de toetsen te tikken.</div>';
-  GROUPS.forEach(function(G){var g=G[0];
-    h+='<section class="group"><h2>'+g+(G[1]?' <span style="font-weight:400">· '+G[1]+'</span>':'')+'</h2><div class="grid">';
-    SONGS.filter(function(s){return s.group===g;}).forEach(function(s){
+  var PAL={'Les 2':['#E3F0FF','#3B7BD6','#1D4E91'],'Les 3':['#E2F6EC','#2FA36B','#155B35'],'Les 4':['#EFE8FF','#7B5BD6','#45308F'],'Les 5':['#FFE9DC','#E07A3E','#8A3B10'],
+    'Les 6':['#FFF4CC','#E3A21A','#6B4A00'],'Noten lezen':['#FDE6F0','#D9558E','#86214F'],'Thuis oefenen':['#E5F5F7','#2E9AA8','#155760'],'Papa':['#EEEFF3','#7A8194','#3B4152']};
+  GROUPS.forEach(function(G){var g=G[0],c=PAL[g]||['#fff','#B8BFCC','#1B2236'],num=/^Les (\d)/.exec(g);
+    h+='<section class="group"><div class="gh"><span class="gnum" style="background:'+c[1]+';color:#fff">'+(num?num[1]:(g==='Papa'?'P':g==='Noten lezen'?'♪':'⌂'))+'</span><h2 style="color:'+c[2]+'">'+g+(G[1]?' <span style="font-weight:400">· '+G[1]+'</span>':'')+'</h2></div><div class="grid">';
+    SONGS.filter(function(s){return s.group===g;}).forEach(function(s){s._c=c;
       var lr=lastRun(s.id),info=lr?stars(lr.firstTry/lr.total)+' · laatst '+Math.round(100*lr.firstTry/lr.total)+'% goed':'nog niet gespeeld';
       var mini='';s.steps.slice(0,6).forEach(function(st){mini+='<i class="'+(isBlack(st.m[0])?'k':'')+'"></i>';});
-      h+='<button class="song" data-song="'+s.id+'"><b>'+esc(s.title)+'</b><small>'+(s.read?'12 vragen':s.steps.length+' noten')+(s.hands==='two'||s.hands==='flea'||s.hands==='ten'?' · links en rechts':'')+'</small><span class="stars">'+info+'</span><span class="keys-mini">'+mini+'</span></button>';});
+      h+='<button class="song" style="background:'+s._c[0]+';border-color:'+s._c[1]+'55" data-song="'+s.id+'"><b>'+esc(s.title)+'</b><small>'+(s.read?'12 vragen':s.steps.length+' noten')+(s.hands==='two'||s.hands==='flea'||s.hands==='ten'?' · links en rechts':'')+'</small><span class="stars">'+info+'</span><span class="keys-mini">'+mini+'</span></button>';});
     h+='</div></section>';});
   return h;
 }
@@ -566,7 +579,7 @@ document.addEventListener('click',function(e){
 });
 render();
 if(navigator.requestMIDIAccess)startMidi();
-var APP_VERSION='2026-12-02b';
+var APP_VERSION='2026-12-02c';
 function checkUpdate(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(j&&j.v&&j.v!==APP_VERSION&&!(view.screen==='play'&&!view.done)&&!rec.on)location.replace(location.pathname+'?v='+encodeURIComponent(j.v));}).catch(function(){});}
 checkUpdate();document.addEventListener('visibilitychange',function(){if(!document.hidden)checkUpdate();});
