@@ -114,3 +114,4 @@ USB in de iPad. Bovenaan de app staat dan "Piano verbonden: UM-ONE".
 - Voortgang per week toegevoegd, ook in het verslag voor Claude.
 - Melding 'Piano verbonden: Session 1' gerepareerd: de app telt alleen nog echte kabels (zoals de UM-ONE) als verbonden.
 - Duidelijke melding als de microfoon niet werkt in Web MIDI Browser: daar werkt alleen de kabel, de microfoon werkt in Safari.
+- Na een tik op Microfoon toont de app nu de microfoon-melding in plaats van 'Geen piano gevonden'.
