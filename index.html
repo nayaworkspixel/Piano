@@ -422,8 +422,11 @@ function demo(){
   if(c.resume)c.resume().then(go,go);else go();
 }
 /* ---------- Dagtraining: 6 stapjes, 15 tot 20 minuten ---------- */
+var HW={title:'Vlooienmars deel 2: links springt over',given:'3 december',songs:['vv1','vv2','vv3','vv4','vv5','vlo3']};
+function hwNext(){for(var i=0;i<HW.songs.length;i++)if(bestOf(HW.songs[i])<0.8)return HW.songs[i];return HW.songs[HW.songs.length-1];}
+function hwDone(){return HW.songs.filter(function(id){return bestOf(id)>=0.8;}).length;}
 var TCOL=['#3B7BD6','#D9558E','#2FA36B','#E07A3E','#E0434A','#7B5BD6','#E3A21A'];
-var TTIP={warm:'Duim, wijsvinger, middelvinger. Rustig en gelijk spelen.',lees:'Kijk goed naar de noot en zoek dan de toets.',nieuw:'Tik eerst op Speel voor en luister goed.',vlo:'Zwarte toetsen! Eerst langzaam, dan sneller.',lastig:'Hier ging het vorige keer mis. Langzaam is helemaal goed.',zelf:'Jij mag kiezen!',bonus:'Nog even door, je bent er bijna.'};
+var TTIP={warm:'Duim, wijsvinger, middelvinger. Rustig en gelijk spelen.',lees:'Kijk goed naar de noot en zoek dan de toets.',nieuw:'Tik eerst op Speel voor en luister goed.',vlo:'Huiswerk voor de volgende les! Blauw = linkerhand, geel = rechterhand. Eerst langzaam, dan sneller.',lastig:'Hier ging het vorige keer mis. Langzaam is helemaal goed.',zelf:'Jij mag kiezen!',bonus:'Nog even door, je bent er bijna.'};
 var BREAKS=['Schud je handen los, alsof ze nat zijn.','Rek je armen hoog naar het plafond.','Maak een vuist en doe hem weer open. Vijf keer!','Draai je schouders rond, naar achter.','Haal diep adem en blaas langzaam uit.','Wiebel met al je tien vingers.'];
 var MIN=6e4,TMIN=15*MIN,TMAX=20*MIN;
 function pad(n){return ('0'+n).slice(-2);}
@@ -434,13 +437,13 @@ function pct(r){return r.firstTry/r.total;}
 function bestOf(id){var b=-1;prof().runs.forEach(function(x){if(x.song===id&&pct(x)>b)b=pct(x);});return b;}
 function buildPlan(){
   var dn=dnum(),les6=['slaap-10','sint-10','jingle-10','jacob-10','hb-10'],vlo=['vlo1','vlo2','vv1','vv2','vv3','vv4','vv5','vlo3','vlo4','vlo5','vlo6','vlo7'];
-  var v=null;for(var i=0;i<vlo.length;i++)if(bestOf(vlo[i])<0.8){v=vlo[i];break;}if(!v)v=vlo[dn%vlo.length];
+  var v=hwNext();
   var s6=les6[dn%5],lees=['lees-1','lees-2','lees-3'][dn%3],used=['tien-warm',lees,s6,v],cand=[];
   SONGS.forEach(function(x){if(x.read||x.group==='Papa'||x.id==='vlo7'||used.indexOf(x.id)>=0)return;var lr=lastRun(x.id);if(lr)cand.push([pct(lr),x.id]);});
   cand.sort(function(a,b){return a[0]-b[0];});
   var hard=cand.length&&cand[0][0]<0.95?cand[0][1]:les6[(dn+2)%5];
   return [{kind:'warm',name:'Vingers wakker maken',song:'tien-warm',mins:2},{kind:'lees',name:'Noten-speurder',song:lees,mins:3},
-    {kind:'nieuw',name:'Liedje van de les',song:s6,mins:3},{kind:'vlo',name:'Vlooienmars',song:v,mins:4},
+    {kind:'nieuw',name:'Liedje van de les',song:s6,mins:2},{kind:'vlo',name:'Huiswerk',song:v,mins:5},
     {kind:'lastig',name:'Lastige plek',song:hard,mins:3},{kind:'zelf',name:'Kies zelf!',song:null,mins:2,choices:['hb-10','jingle-10','sint-10','vlo1']}];
 }
 function trainT(){var T=prof().today;return T&&T.date===dkey()?T:null;}
@@ -627,6 +630,11 @@ function homeHTML(){
   h+='<div class="hello"><svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><circle cx="20" cy="40" r="10" fill="#F2B33D"></circle><rect x="27" y="8" width="5" height="33" rx="2" fill="#F2B33D"></rect><path d="M32 8 Q44 12 44 24" stroke="#F2B33D" stroke-width="5" fill="none" stroke-linecap="round"></path></svg>'+
     '<div><h1>Hoi '+esc(P0.name)+'!</h1><p>'+(TD&&TD.done?'Goed gedaan vandaag! Wil je nog meer spelen?':'Klaar voor je dagtraining?')+'</p></div>'+
     (TD&&TD.done&&ls&&!ls.read?'<button class="cont" data-song="'+ls.id+'">▶ Verder: '+esc(ls.title)+'</button>':'')+'</div>';
+  var hn=hwNext(),hd=hwDone(),hs=songById(hn);
+  h+='<div class="day" style="border-color:#E07A3E"><div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:8px"><h2 style="color:#8A3B10">Huiswerk voor de volgende les</h2><p style="margin:0;font-size:18px">'+esc(HW.title)+' <span class="note">· van de les van '+HW.given+'</span></p>'+
+    '<div style="display:flex;gap:6px;flex-wrap:wrap">';
+  HW.songs.forEach(function(id,i){var ok=bestOf(id)>=0.8;h+='<span class="tag2" style="'+(ok?'background:#DDF3E6;color:#155B35':id===hn?'background:#FFE9DC;color:#8A3B10;outline:2px solid #E07A3E':'')+'">'+(ok?'✓ ':'')+(i<5?'stap '+(i+1):'helemaal')+'</span>';});
+  h+='</div><span class="note">'+hd+' van '+HW.songs.length+' stapjes goed (80% of meer)</span></div><button class="cont" style="background:#E07A3E" data-song="'+hn+'">▶ '+esc(hs.title.replace(/^Vlooienmars: /,''))+'</button></div>';
   h+='<div class="day"><svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="24" fill="#EFE8FF"></circle><path d="M27 10l5 10.5 11.5 1.7-8.3 8 2 11.3L27 36l-10.2 5.5 2-11.3-8.3-8L22 20.5z" fill="#7B5BD6"></path></svg>'+
     '<div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:8px"><h2>Dagtraining</h2><p class="note" style="margin:0;font-size:17px">'+(TD&&TD.done?'Vandaag gedaan! Morgen weer een ster.':'6 stapjes · 15 tot 20 minuten')+'</p>'+weekHTML()+'</div>'+
     '<button class="cont" style="background:'+(TD&&TD.done?'#F2B33D;color:#5A3E00':'#7B5BD6')+'" data-act="train">'+(TD&&TD.done?'★ Gedaan':TD?'▶ Verder: stap '+(TD.k+1)+' van '+TD.plan.length:'▶ Start')+'</button></div>';
@@ -828,7 +836,7 @@ document.addEventListener('click',function(e){
 });
 render();
 if(navigator.requestMIDIAccess)startMidi();
-var APP_VERSION='2026-12-03b';
+var APP_VERSION='2026-12-03c';
 function checkUpdate(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(j&&j.v&&j.v!==APP_VERSION&&!(view.screen==='play'&&!view.done)&&!view.train&&!rec.on)location.replace(location.pathname+'?v='+encodeURIComponent(j.v));}).catch(function(){});}
 checkUpdate();document.addEventListener('visibilitychange',function(){if(!document.hidden)checkUpdate();});

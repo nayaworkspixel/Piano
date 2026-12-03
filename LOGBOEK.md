@@ -140,3 +140,7 @@ USB in de iPad. Bovenaan de app staat dan "Piano verbonden: UM-ONE".
     (rechterhand, linkerhand, samen, langzaam), en neemt op.
   - Knop "Stuur naar Claude" maakt een bestand (geluid of tekst) dat je in de chat zet. Claude maakt er lesstof van.
   - Geluidsopnames blijven op de iPad bewaard, de laatste 40.
+- Huiswerk voor de volgende les (van de les van 3 dec): Vlooienmars deel 2, links springt over.
+  Bovenaan het beginscherm staat een oranje kaart "Huiswerk" met 6 stapjes (Vingers 1 tot 5 en deel 2 helemaal).
+  Een stapje telt als goed bij 80% of meer in één keer goed. De knop gaat steeds naar het volgende stapje.
+- Dagtraining: stap 4 heet nu "Huiswerk" en duurt 5 minuten (liedje van de les 2 minuten).
