@@ -130,3 +130,13 @@ USB in de iPad. Bovenaan de app staat dan "Piano verbonden: UM-ONE".
 - In de app (Les 5) vijf nieuwe stapjes: Vingers 1 tot 5, met bij elke noot welke vinger.
   Ook de dagtraining loopt nu langs deze stapjes, vóór de rest van de vlooienmars.
 - Toetsenbord in beeld is breder bij liedjes met hoge noten, zodat de hoge Cis en Dis ook te zien zijn.
+- Kindvriendelijke uitleg in de app: elke Vingers-oefening begint met een uitlegscherm met twee handjes,
+  genummerde vingers en de noten erbij. Knop "Ik snap het, start!".
+- Linkerhand overal blauw, rechterhand overal geel: op het kaartje (LINKS / RECHTS / SAMEN) én op de toetsen.
+  Bij een sprong staat er "Hup! Linkerhand springt óver de rechterhand".
+- Opnemen vernieuwd:
+  - Met de kabel slaat de app elke toets precies op. Zonder kabel (in Safari) neemt de app het geluid op met de microfoon.
+  - Nieuwe knop "Leraar speelt in" op het beginscherm: de leraar vult in welk stuk het is en wat hij speelt
+    (rechterhand, linkerhand, samen, langzaam), en neemt op.
+  - Knop "Stuur naar Claude" maakt een bestand (geluid of tekst) dat je in de chat zet. Claude maakt er lesstof van.
+  - Geluidsopnames blijven op de iPad bewaard, de laatste 40.
