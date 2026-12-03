@@ -209,10 +209,19 @@ SONGS.push({id:'tien-warm',group:'Les 6',title:'Opwarmen: duim, wijs, middel',ha
   var s=SONGS.filter(function(x){return x.id===id;})[0];
   SONGS.push({id:id+'-10',group:'Les 6',title:s.title,hands:'ten',rows:s.rows});
 });
+SONGS.push({id:'vv1',group:'Les 5',title:'Vingers 1: rechterhand op zijn plek',hands:'flea',rows:[
+  ['R:Ais3 Cis4 Dis4 Fis4','duim wijs middel pink'],['Dis4 Cis4 '+AF+' '+AF,'da da tsjik tsjik'],['Dis4 Cis4 '+AF+' '+AF,'da da tsjik tsjik']]});
+SONGS.push({id:'vv2',group:'Les 5',title:'Vingers 2: rechts schuift van Ais naar B',hands:'flea',rows:[
+  ['R:B3 Cis4 Dis4 F4','duim wijs middel ring'],['Dis4 Cis4 '+BF+' '+BF,'da da tsjik tsjik'],[AF+' '+AF+' '+BF+' '+BF+' '+AF+' '+AF,'Ais Ais B B Ais Ais']]});
+SONGS.push({id:'vv3',group:'Les 5',title:'Vingers 3: links springt over',hands:'flea',rows:[
+  ['L:Ais4 L:Ais4 L:Ais4','HOOG HOOG HOOG'],['L:Cis5 L:Dis5 L:Cis5 L:Dis5','HOOG HOOG HOOG HOOG'],['L:Ais4 L:Cis5 L:Dis5 L:Ais4','HOOG HOOG HOOG HOOG']]});
+SONGS.push({id:'vv4',group:'Les 5',title:'Vingers 4: samen, regel 1 tot 4',hands:'flea',rows:VD2.slice(0,4)});
+SONGS.push({id:'vv5',group:'Les 5',title:'Vingers 5: samen, regel 5 tot 8',hands:'flea',rows:VD2.slice(4)});
 SONGS.push({id:'lees-1',group:'Noten lezen',title:'Rechterhand: E tot B',hands:'ten',read:'E4 F4 G4 A4 B4',rows:[]});
 SONGS.push({id:'lees-2',group:'Noten lezen',title:'Linkerhand: G tot D',hands:'ten',read:'G3 A3 B3 C4 D4',rows:[]});
 SONGS.push({id:'lees-3',group:'Noten lezen',title:'Alle tien toetsen',hands:'ten',read:'G3 A3 B3 C4 D4 E4 F4 G4 A4 B4',rows:[]});
 var GROUPS=[['Les 2','één hand, duim op de C'],['Les 3','één hand, duim op de C'],['Les 4','twee handen, duimen op C en D'],['Les 5','zwarte toetsen: de vlooienmars'],['Les 6','tien toetsen: linkerduim op D, rechterduim op E'],['Noten lezen','waar staat de noot op de notenbalk?'],['Thuis oefenen',''],['Papa','']];
+var FLEA={R:{58:1,59:1,61:2,63:3,65:4,66:5},L:{70:1,73:3,75:2}};
 var FING={L:{62:1,60:2,59:3,57:4,55:5},R:{64:1,65:2,67:3,69:4,71:5}},FNAME=['','duim','wijsvinger','middelvinger','ringvinger','pink'];
 SONGS.forEach(function(s){
   s.steps=[];
@@ -225,6 +234,7 @@ SONGS.forEach(function(s){
       if(s.hands==='two')hand=ms[0]<=60?'L':'R';
       if(s.hands==='flea')hand=force||(both?'LR':(ms.length===1&&ms[0]<60)?'L':'R');
       var f=0;if(s.hands==='ten'){hand=ms[0]<=62?'L':'R';f=FING[hand][ms[0]]||0;}
+      if(s.hands==='flea'){var fm=hand==='R'?FLEA.R:hand==='L'?FLEA.L:null;if(fm&&ms.every(function(x){return fm[x];}))f=ms.map(function(x){return fm[x];});}
       s.steps.push({m:ms,syl:syl[i]||'',row:ri,hand:hand,f:f});
     });
   });
@@ -405,7 +415,7 @@ function fmt(ms){var x=Math.floor(ms/1000);return Math.floor(x/60)+':'+pad(x%60)
 function pct(r){return r.firstTry/r.total;}
 function bestOf(id){var b=-1;prof().runs.forEach(function(x){if(x.song===id&&pct(x)>b)b=pct(x);});return b;}
 function buildPlan(){
-  var dn=dnum(),les6=['slaap-10','sint-10','jingle-10','jacob-10','hb-10'],vlo=['vlo1','vlo2','vlo3','vlo4','vlo5','vlo6','vlo7'];
+  var dn=dnum(),les6=['slaap-10','sint-10','jingle-10','jacob-10','hb-10'],vlo=['vlo1','vlo2','vv1','vv2','vv3','vv4','vv5','vlo3','vlo4','vlo5','vlo6','vlo7'];
   var v=null;for(var i=0;i<vlo.length;i++)if(bestOf(vlo[i])<0.8){v=vlo[i];break;}if(!v)v=vlo[dn%vlo.length];
   var s6=les6[dn%5],lees=['lees-1','lees-2','lees-3'][dn%3],used=['tien-warm',lees,s6,v],cand=[];
   SONGS.forEach(function(x){if(x.read||x.group==='Papa'||x.id==='vlo7'||used.indexOf(x.id)>=0)return;var lr=lastRun(x.id);if(lr)cand.push([pct(lr),x.id]);});
@@ -484,7 +494,7 @@ function staffSVG(items,big,letters){
 function keyboardSVG(lo,hi){
   lo=lo||48;hi=hi||71;var W=40,H=170,whites=[],x=0,out="";
   for(var m=lo;m<=hi;m++)if(!isBlack(m)){whites.push({m:m,x:x});x+=W;}
-  out+='<svg class="kb" viewBox="0 0 '+x+' '+(H+4)+'" role="img" aria-label="Pianotoetsen">';
+  out+='<svg class="kb" viewBox="0 0 '+x+' '+(H+4)+'" style="max-width:calc(30vh * 3.2 * '+(whites.length/14)+')" role="img" aria-label="Pianotoetsen">';
   whites.forEach(function(w){out+='<rect id="key'+w.m+'" data-m="'+w.m+'" x="'+(w.x+1)+'" y="1" width="'+(W-2)+'" height="'+H+'" rx="5" fill="#fff" stroke="#14171F" stroke-width="2"></rect>'+
     (store.keyLetters===false?'':'<text x="'+(w.x+W/2)+'" y="'+(H-12)+'" text-anchor="middle" font-size="15" font-weight="600" fill="'+(w.m===60?'#14171F':'#5B6478')+'" pointer-events="none">'+nm(w.m)+'</text>');});
   whites.forEach(function(w){var b=w.m+1;if(b<=hi&&isBlack(b))out+='<rect id="key'+b+'" data-m="'+b+'" x="'+(w.x+W-12)+'" y="1" width="24" height="'+(H*0.6)+'" rx="4" fill="#14171F"></rect>';});
@@ -510,7 +520,7 @@ function render(){
       var nw=document.querySelector('.now');if(nw)nw.style.borderColor=col;}}
   if(view.screen==='rec')recLive();
 }
-function dispKey(m){while(m>71)m-=12;while(m<48)m+=12;return m;}
+function dispKey(m){var lo=view.kbLo||48,hi=view.kbHi||71;while(m>hi)m-=12;while(m<lo)m+=12;return m;}
 function recHTML(){
   var P=prof();P.recs=P.recs||[];
   var h='<div class="top"><button class="btn alt" data-go="home">← Terug</button><h1 style="flex:1;font-size:26px">Opnemen</h1></div>';
@@ -575,7 +585,7 @@ function playHTML(){
   if(s.read){h+=staffSVG([{m:st.m,state:'cur'}],true,false)+'<div class="syl">Welke toets is dit?</div><div class="hint">vraag '+(view.i+1)+' van '+n+(view.miss[view.i]?' · tip: het is de '+nm(st.m[0]):'')+'</div></div>';}
   else{h+='<div class="bigkeys'+(st.m.length>1?' chordbar':'')+'">';
   st.m.forEach(function(m){h+='<div class="bigkey '+(isBlack(m)?'k':'w')+'">'+nm(m)+'</div>';});
-  h+='</div><div class="syl">'+esc(st.syl||'')+'</div>'+(st.f?'<div style="font-size:22px;font-weight:600">'+(st.hand==='L'?'Linker':'Rechter')+' '+FNAME[st.f]+' ('+st.f+')</div>':'')+'<div class="hint">'+(st.m.length>1?'Samen indrukken':(isBlack(st.m[0])?'Zwarte toets':'Witte toets'))+' · noot '+(view.i+1)+' van '+n+(view.miss[view.i]?'<br><b style="color:#9B1C22">Even zoeken: kijk naar de gele toets.</b>':'')+'</div></div>';}
+  h+='</div><div class="syl">'+esc(st.syl||'')+'</div>'+(st.f?'<div style="font-size:22px;font-weight:600">'+(st.hand==='L'?'Linker':'Rechter')+' '+[].concat(st.f).map(function(q){return FNAME[q];}).join(' + ')+' ('+[].concat(st.f).join('+')+')</div>'+(s.hands==='flea'&&st.hand==='L'&&st.m[0]>=70?'<div class="note" style="font-size:17px">Linkerhand springt over de rechterhand heen</div>':''):'')+'<div class="hint">'+(st.m.length>1?'Samen indrukken':(isBlack(st.m[0])?'Zwarte toets':'Witte toets'))+' · noot '+(view.i+1)+' van '+n+(view.miss[view.i]?'<br><b style="color:#9B1C22">Even zoeken: kijk naar de gele toets.</b>':'')+'</div></div>';}
   h+='<div class="side"><div class="status"><span class="dot'+(mic.on||midiIn.on?' live':'')+'"></span>';
   var heard='<span class="heard">'+(view.heard?'Gehoord: '+esc(view.heard):'Speel maar!')+'</span>';
   if(midiIn.on)h+='<span>Piano via kabel</span>'+heard;
@@ -590,10 +600,12 @@ function playHTML(){
     h+='<div class="next"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="note">Op de notenbalk</span><button class="pill" data-act="staffmode">'+(stf==='letters'?'Letters verbergen':'Letters tonen')+'</button></div>'+staffSVG(its,false,stf==='letters')+'</div>';}
   if(!s.read){h+='<div class="next"><span class="note">Het liedje</span><div class="row">';
   var from=Math.max(0,view.i-2),to=Math.min(n,from+9);
-  for(var k=from;k<to;k++){var x=s.steps[k];h+='<div class="chip'+(k<view.i?' done':'')+(k===view.i?' cur':'')+'" data-k="'+k+'"><span class="'+(isBlack(x.m[0])?'k':'w')+'">'+x.m.map(nm).join('+')+'</span>'+(x.hand?x.hand+(x.f||'')+' ':'')+esc(x.syl||'')+'</div>';}
+  for(var k=from;k<to;k++){var x=s.steps[k];h+='<div class="chip'+(k<view.i?' done':'')+(k===view.i?' cur':'')+'" data-k="'+k+'"><span class="'+(isBlack(x.m[0])?'k':'w')+'">'+x.m.map(nm).join('+')+'</span>'+(x.hand?x.hand+(x.f?[].concat(x.f).join('+'):'')+' ':'')+esc(x.syl||'')+'</div>';}
   h+='</div></div>';}
   
-  h+='</div></div><div class="kbwrap" id="kb">'+keyboardSVG()+'</div>';
+  var all=[];s.steps.forEach(function(q){all=all.concat(q.m);});var mn=Math.min.apply(null,all),mx=Math.max.apply(null,all);
+  view.kbLo=Math.max(36,Math.min(48,mn-mn%12));view.kbHi=Math.min(83,Math.max(71,mx-mx%12+11));
+  h+='</div></div><div class="kbwrap" id="kb">'+keyboardSVG(view.kbLo,view.kbHi)+'</div>';
   return h;
 }
 function weakList(mistakes,song){
@@ -708,7 +720,7 @@ document.addEventListener('click',function(e){
 });
 render();
 if(navigator.requestMIDIAccess)startMidi();
-var APP_VERSION='2026-12-02g';
+var APP_VERSION='2026-12-03a';
 function checkUpdate(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(j&&j.v&&j.v!==APP_VERSION&&!(view.screen==='play'&&!view.done)&&!view.train&&!rec.on)location.replace(location.pathname+'?v='+encodeURIComponent(j.v));}).catch(function(){});}
 checkUpdate();document.addEventListener('visibilitychange',function(){if(!document.hidden)checkUpdate();});

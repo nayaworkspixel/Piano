@@ -117,3 +117,16 @@ USB in de iPad. Bovenaan de app staat dan "Piano verbonden: UM-ONE".
 - Duidelijke melding als de microfoon niet werkt in Web MIDI Browser: daar werkt alleen de kabel, de microfoon werkt in Safari.
 - Na een tik op Microfoon toont de app nu de microfoon-melding in plaats van 'Geen piano gevonden'.
 - Bij de pianoles (2 dec) werkte de app niet goed: zonder kabel bleef hij hangen, en de microfoon werkte niet in Web MIDI Browser. Nog open: samen uitzoeken (filmpje van de les helpt).
+
+### 3 december 2026
+- Video van de leraar bestudeerd (20 seconden): hij speelt Vlooienmars deel 2, het stuk waar links over rechts springt.
+  Noten uit het geluid gehaald en vergeleken met de app: ze kloppen precies.
+- Vingers uit het beeld gehaald:
+  - Rechterhand blijft op zijn plek: duim Ais (laag), wijsvinger Cis, middelvinger Dis, pink Fis.
+    "tsjik" = duim + pink samen (Ais + Fis).
+  - Bij het B-akkoord schuift de duim één toets op naar B, en speelt de ringvinger F ("tsjik" = duim + ringvinger).
+  - Linkerhand springt over de rechterhand heen naar de hoge zwarte toetsen: duim op de hoge Ais,
+    middelvinger op Cis, wijsvinger op Dis.
+- In de app (Les 5) vijf nieuwe stapjes: Vingers 1 tot 5, met bij elke noot welke vinger.
+  Ook de dagtraining loopt nu langs deze stapjes, vóór de rest van de vlooienmars.
+- Toetsenbord in beeld is breder bij liedjes met hoge noten, zodat de hoge Cis en Dis ook te zien zijn.
