@@ -144,3 +144,6 @@ USB in de iPad. Bovenaan de app staat dan "Piano verbonden: UM-ONE".
   Bovenaan het beginscherm staat een oranje kaart "Huiswerk" met 6 stapjes (Vingers 1 tot 5 en deel 2 helemaal).
   Een stapje telt als goed bij 80% of meer in één keer goed. De knop gaat steeds naar het volgende stapje.
 - Dagtraining: stap 4 heet nu "Huiswerk" en duurt 5 minuten (liedje van de les 2 minuten).
+- Speelscherm compacter: linker- en rechtervak smaller, knoppen kleiner, pagina-rand weg. Past het scherm toch niet,
+  dan maakt de app zichzelf kleiner, zodat alles in beeld blijft (ook de notenbalk).
+- Les 5 opgeruimd, in volgorde met kopjes: "Nu: huiswerk · deel 2" (1 tot 6), "Al geleerd · deel 1", "Later · de rest".

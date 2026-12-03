@@ -23,7 +23,7 @@
   color-scheme: light;
 }
 html,body{height:100%}
-body{background:var(--paper);color:var(--ink);font-family:var(--font);font-size:18px;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:18px;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 button{font-family:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .wrap{min-height:100%;box-sizing:border-box;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
@@ -76,7 +76,15 @@ h1,h2,h3{margin:0;font-weight:600;text-wrap:balance}
 .side{display:flex;flex-direction:column;gap:12px;min-width:0}
 .next{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .next .row{display:flex;gap:8px;flex-wrap:wrap}
-.wrap.playing{height:100vh;height:100dvh;overflow:hidden;gap:10px}
+.wrap.playing{height:100vh;height:100dvh;overflow:hidden;gap:8px;padding-block:10px}
+.playing .stage{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:10px}
+.playing .top .btn{padding:10px 14px;font-size:17px;min-height:44px}
+.playing .top h1{font-size:22px!important}
+.playing .now{padding:12px}
+.playing .bigkey{width:96px;height:140px;font-size:38px}
+.playing .syl{font-size:28px;min-height:34px}
+.playing .side{gap:8px}
+.playing .status,.playing .next{padding:8px 10px}
 .playing .stage{min-height:0}
 .playing .now{min-height:0;overflow:hidden}
 .playing .side{min-height:0;overflow:auto}
@@ -119,6 +127,8 @@ input[type=text]{font-family:inherit;font-size:18px;border:2px solid var(--line)
 .recbig.on{background:#14171F;box-shadow:0 0 0 8px rgba(224,67,74,.45)}
 .reccard{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
 .tag2{border-radius:999px;padding:3px 12px;font-size:15px;font-weight:600;background:#EEF0F5}
+.sub{font-size:19px;font-weight:600;color:#8A3B10;margin:6px 0 -2px}
+.song b .num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:14px;background:#E07A3E;color:#fff;font-size:16px;margin-right:8px;vertical-align:2px}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;-webkit-overflow-scrolling:touch}
 .tab{flex-shrink:0;border:3px solid var(--line);background:#fff;border-radius:16px;padding:8px 14px;font-size:18px;font-weight:600;display:flex;align-items:center;gap:8px;min-height:52px}
 .tab .gnum{min-width:32px;height:32px;border-radius:10px;font-size:17px}
@@ -237,6 +247,7 @@ var INTRO={
 SONGS.push({id:'lees-1',group:'Noten lezen',title:'Rechterhand: E tot B',hands:'ten',read:'E4 F4 G4 A4 B4',rows:[]});
 SONGS.push({id:'lees-2',group:'Noten lezen',title:'Linkerhand: G tot D',hands:'ten',read:'G3 A3 B3 C4 D4',rows:[]});
 SONGS.push({id:'lees-3',group:'Noten lezen',title:'Alle tien toetsen',hands:'ten',read:'G3 A3 B3 C4 D4 E4 F4 G4 A4 B4',rows:[]});
+var SUBS={'Les 5':[['Nu: huiswerk · deel 2, links springt over',['vv1','vv2','vv3','vv4','vv5','vlo3']],['Al geleerd · deel 1',['vlo1','vlo2']],['Later · de rest van de vlooienmars',['vlo4','vlo5','vlo6','vlo7']]]};
 var GROUPS=[['Les 2','één hand, duim op de C'],['Les 3','één hand, duim op de C'],['Les 4','twee handen, duimen op C en D'],['Les 5','zwarte toetsen: de vlooienmars'],['Les 6','tien toetsen: linkerduim op D, rechterduim op E'],['Noten lezen','waar staat de noot op de notenbalk?'],['Thuis oefenen',''],['Papa','']];
 var FLEA={R:{58:1,59:1,61:2,63:3,65:4,66:5},L:{70:1,73:3,75:2}};
 var FING={L:{62:1,60:2,59:3,57:4,55:5},R:{64:1,65:2,67:3,69:4,71:5}},FNAME=['','duim','wijsvinger','middelvinger','ringvinger','pink'];
@@ -515,7 +526,7 @@ function staffSVG(items,big,letters){
 function keyboardSVG(lo,hi){
   lo=lo||48;hi=hi||71;var W=40,H=170,whites=[],x=0,out="";
   for(var m=lo;m<=hi;m++)if(!isBlack(m)){whites.push({m:m,x:x});x+=W;}
-  out+='<svg class="kb" viewBox="0 0 '+x+' '+(H+4)+'" style="max-width:calc(30vh * 3.2 * '+(whites.length/14)+')" role="img" aria-label="Pianotoetsen">';
+  out+='<svg class="kb" viewBox="0 0 '+x+' '+(H+4)+'" style="max-width:calc(26vh * 3.2 * '+(whites.length/14)+')" role="img" aria-label="Pianotoetsen">';
   whites.forEach(function(w){out+='<rect id="key'+w.m+'" data-m="'+w.m+'" x="'+(w.x+1)+'" y="1" width="'+(W-2)+'" height="'+H+'" rx="5" fill="#fff" stroke="#14171F" stroke-width="2"></rect>'+
     (store.keyLetters===false?'':'<text x="'+(w.x+W/2)+'" y="'+(H-12)+'" text-anchor="middle" font-size="15" font-weight="600" fill="'+(w.m===60?'#14171F':'#5B6478')+'" pointer-events="none">'+nm(w.m)+'</text>');});
   whites.forEach(function(w){var b=w.m+1;if(b<=hi&&isBlack(b))out+='<rect id="key'+b+'" data-m="'+b+'" x="'+(w.x+W-12)+'" y="1" width="24" height="'+(H*0.6)+'" rx="4" fill="#14171F"></rect>';});
@@ -538,12 +549,15 @@ function render(){
   else if(view.screen==='train')app.innerHTML=trainHTML();
   else app.innerHTML=view.done?resultHTML():playHTML();
   app.className='wrap'+(view.screen==='play'&&!view.done?' playing':'');
+  fitWidth();
   if(view.screen==='play'&&!view.done&&!view.intro){hilite(view.song.read?[]:curStep().m,'exp',curStep());
     if(view.fb&&performance.now()<view.fb.until){var col=view.fb.good?'#22A55F':'#E0434A';
       view.fb.ms.forEach(function(m){var r=document.getElementById('key'+dispKey(m));if(r)r.setAttribute('fill',col);});
       var nw=document.querySelector('.now');if(nw)nw.style.borderColor=col;}}
   if(view.screen==='rec')recLive();
 }
+function fitWidth(){var b=document.body;b.style.zoom='';var W=document.documentElement.clientWidth||innerWidth,sw=document.documentElement.scrollWidth;if(sw>W+2)b.style.zoom=(W/sw).toFixed(3);}
+window.addEventListener('resize',function(){fitWidth();});
 function dispKey(m){var lo=view.kbLo||48,hi=view.kbHi||71;while(m>hi)m-=12;while(m<lo)m+=12;return m;}
 /* ---------- Opnemen: kabel (precies) of microfoon (geluid) ---------- */
 var IDB=null;
@@ -651,10 +665,12 @@ function homeHTML(){
   h+='</div>';
   GROUPS.filter(function(G){return G[0]===sel;}).forEach(function(G){var g=G[0],c=PAL[g]||['#fff','#B8BFCC','#1B2236'],num=/^Les (\d)/.exec(g);
     h+='<section class="group"><div class="gh"><span class="gnum" style="background:'+c[1]+';color:#fff">'+(num?num[1]:(g==='Papa'?'P':g==='Noten lezen'?'♪':'⌂'))+'</span><h2 style="color:'+c[2]+'">'+g+(G[1]?' <span style="font-weight:400">· '+G[1]+'</span>':'')+'</h2></div><div class="grid">';
-    SONGS.filter(function(s){return s.group===g;}).forEach(function(s){s._c=c;
+    var subs=SUBS[g]||[['',SONGS.filter(function(s){return s.group===g;}).map(function(s){return s.id;})]];
+    subs.forEach(function(sb,si){if(sb[0]){h+='</div><h3 class="sub">'+sb[0]+'</h3><div class="grid">';}
+    sb[1].map(songById).forEach(function(s,k){s._c=c;
       var lr=lastRun(s.id),info=lr?stars(lr.firstTry/lr.total)+' · laatst '+Math.round(100*lr.firstTry/lr.total)+'% goed':'nog niet gespeeld';
       var mini='';s.steps.slice(0,6).forEach(function(st){mini+='<i class="'+(isBlack(st.m[0])?'k':'')+'"></i>';});
-      h+='<button class="song" style="background:'+s._c[0]+';border-color:'+s._c[1]+'55" data-song="'+s.id+'"><b>'+esc(s.title)+'</b><small>'+(s.read?'12 vragen':s.steps.length+' noten')+(s.hands==='two'||s.hands==='flea'||s.hands==='ten'?' · links en rechts':'')+'</small><span class="stars">'+info+'</span><span class="keys-mini">'+mini+'</span></button>';});
+      h+='<button class="song" style="background:'+s._c[0]+';border-color:'+s._c[1]+'55" data-song="'+s.id+'"><b>'+(sb[0]?'<span class="num">'+(k+1)+'</span>':'')+esc(sb[0]?s.title.replace(/^Vlooienmars: /,'').replace(/^Vingers \d: /,''):s.title)+'</b><small>'+(s.read?'12 vragen':s.steps.length+' noten')+(s.hands==='two'||s.hands==='flea'||s.hands==='ten'?' · links en rechts':'')+'</small><span class="stars">'+info+'</span><span class="keys-mini">'+mini+'</span></button>';});});
     h+='</div></section>';});
   return h;
 }
@@ -836,7 +852,7 @@ document.addEventListener('click',function(e){
 });
 render();
 if(navigator.requestMIDIAccess)startMidi();
-var APP_VERSION='2026-12-03c';
+var APP_VERSION='2026-12-03d';
 function checkUpdate(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(j&&j.v&&j.v!==APP_VERSION&&!(view.screen==='play'&&!view.done)&&!view.train&&!rec.on)location.replace(location.pathname+'?v='+encodeURIComponent(j.v));}).catch(function(){});}
 checkUpdate();document.addEventListener('visibilitychange',function(){if(!document.hidden)checkUpdate();});
