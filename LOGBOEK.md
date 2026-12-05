@@ -147,3 +147,9 @@ USB in de iPad. Bovenaan de app staat dan "Piano verbonden: UM-ONE".
 - Speelscherm compacter: linker- en rechtervak smaller, knoppen kleiner, pagina-rand weg. Past het scherm toch niet,
   dan maakt de app zichzelf kleiner, zodat alles in beeld blijft (ook de notenbalk).
 - Les 5 opgeruimd, in volgorde met kopjes: "Nu: huiswerk · deel 2" (1 tot 6), "Al geleerd · deel 1", "Later · de rest".
+
+### 5 december 2026
+- Bundel Papa: Bella ciao (oud Italiaans volksliedje, vrij te gebruiken), in a-mineur.
+  Twee oefeningen: rechterhand (de melodie) en linkerhand (eenvoudige bas: A A A G F E, D A E A).
+- Niet toegevoegd: "Kusura Bakma" (Blok3) en "Espresso Macchiato" (Tommy Cash). Dat zijn nieuwe, beschermde liedjes;
+  Claude schrijft die melodieën niet uit.
