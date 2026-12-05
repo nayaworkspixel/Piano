@@ -153,3 +153,4 @@ USB in de iPad. Bovenaan de app staat dan "Piano verbonden: UM-ONE".
   Twee oefeningen: rechterhand (de melodie) en linkerhand (eenvoudige bas: A A A G F E, D A E A).
 - Niet toegevoegd: "Kusura Bakma" (Blok3) en "Espresso Macchiato" (Tommy Cash). Dat zijn nieuwe, beschermde liedjes;
   Claude schrijft die melodieën niet uit.
+- Bella ciao (beide handen): melodie rechts, en links een basnoot op de belangrijke momenten (A, G, F, E, D).

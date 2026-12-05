@@ -237,6 +237,10 @@ SONGS.push({id:'bella-r',group:'Papa',title:'Bella ciao (rechterhand)',hands:'on
 SONGS.push({id:'bella-l',group:'Papa',title:'Bella ciao (linkerhand bas)',hands:'one',rows:[
   ['A3 A3 A3 G3 F3 E3','bom bom bom bom bom bom'],['D3 A3 E3 A3','bom bom bom bom'],
   ['A3 A3 A3 G3 F3 E3','bom bom bom bom bom bom'],['D3 A3 E3 A3','bom bom bom bom']]});
+SONGS.push({id:'bella-2',group:'Papa',title:'Bella ciao (beide handen)',hands:'flea',rows:[
+  ['E4 A4/A3 B4 C5 A4','U na mat ti na'],['E4 A4/A3 B4 C5 A4','mi son sve glia to'],
+  ['E4 A4/A3 B4 C5 B4/G3 A4 E4/F3 B4 A4/E3 E4 E4 E4','o bel la ciao bel la ciao bel la ciao ciao ciao'],
+  ['D5/D3 E5 F5 D5','la la la la'],['F5/A3 E5 D5 E5 C5','la la la la la'],['D5/E3 C5 B4 E5 B4 C5 A4/A3','la la la la la la la']]});
 SONGS.push({id:'vv1',group:'Les 5',title:'Vingers 1: rechterhand op zijn plek',hands:'flea',rows:[
   ['R:Ais3 Cis4 Dis4 Fis4','duim wijs middel pink'],['Dis4 Cis4 '+AF+' '+AF,'da da tsjik tsjik'],['Dis4 Cis4 '+AF+' '+AF,'da da tsjik tsjik']]});
 SONGS.push({id:'vv2',group:'Les 5',title:'Vingers 2: rechts schuift van Ais naar B',hands:'flea',rows:[
@@ -859,7 +863,7 @@ document.addEventListener('click',function(e){
 });
 render();
 if(navigator.requestMIDIAccess)startMidi();
-var APP_VERSION='2026-12-05a';
+var APP_VERSION='2026-12-05b';
 function checkUpdate(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(j&&j.v&&j.v!==APP_VERSION&&!(view.screen==='play'&&!view.done)&&!view.train&&!rec.on)location.replace(location.pathname+'?v='+encodeURIComponent(j.v));}).catch(function(){});}
 checkUpdate();document.addEventListener('visibilitychange',function(){if(!document.hidden)checkUpdate();});
