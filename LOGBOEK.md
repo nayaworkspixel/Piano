@@ -154,3 +154,10 @@ USB in de iPad. Bovenaan de app staat dan "Piano verbonden: UM-ONE".
 - Niet toegevoegd: "Kusura Bakma" (Blok3) en "Espresso Macchiato" (Tommy Cash). Dat zijn nieuwe, beschermde liedjes;
   Claude schrijft die melodieën niet uit.
 - Bella ciao (beide handen): melodie rechts, en links een basnoot op de belangrijke momenten (A, G, F, E, D).
+
+### 9 december 2026
+- Les 7: O dennenboom. De leraar speelde het in via "Leraar speelt in" (langzaam, twee handen, 80 noten, 31 seconden).
+  Noten precies uit de kabel-opname gehaald: melodie rechts (D G G G A B B B ...), bas links (B, D, G, E, C, A).
+- In de app 6 stapjes: rechterhand begin, linkerhand begin, samen begin, rechterhand midden, samen midden, helemaal.
+- Nieuw huiswerk op de oranje kaart: O dennenboom (Les 7). Het tabblad Les 7 gaat de eerste keer vanzelf open.
+- Open vraag: de leraar zei dat er noten "helemaal verkeerd" zijn. Nog uitzoeken welk liedje.

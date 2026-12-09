@@ -241,6 +241,15 @@ SONGS.push({id:'bella-2',group:'Papa',title:'Bella ciao (beide handen)',hands:'f
   ['E4 A4/A3 B4 C5 A4','U na mat ti na'],['E4 A4/A3 B4 C5 A4','mi son sve glia to'],
   ['E4 A4/A3 B4 C5 B4/G3 A4 E4/F3 B4 A4/E3 E4 E4 E4','o bel la ciao bel la ciao bel la ciao ciao ciao'],
   ['D5/D3 E5 F5 D5','la la la la'],['F5/A3 E5 D5 E5 C5','la la la la la'],['D5/E3 C5 B4 E5 B4 C5 A4/A3','la la la la la la la']]});
+/* Les 7: O dennenboom, zoals de leraar het inspeelde op 9 dec (langzaam, twee handen) */
+var ODA=[['D4 G4/B3 G4/B3 G4/B3','O den ne boom'],['A4/D4 B4/G3 B4/G3 B4/G3','o den ne boom'],['B4/E3 A4/C4 B4/B3 C5/A3 Fis4 A4/C4 G4/B3','']];
+var ODB=[['D5 D5/B3 B4/G3 E5/C4',''],['D5 D5/A3 C5 C5 L:G3',''],['C5 C5/Fis3 A4 D5',''],['C5 C5/G3 B4 B4','']];
+SONGS.push({id:'od1',group:'Les 7',title:'O dennenboom: rechterhand, begin',hands:'flea',rows:[['D4 G4 G4 G4','O den ne boom'],['A4 B4 B4 B4','o den ne boom'],['B4 A4 B4 C5 Fis4 A4 G4','']]});
+SONGS.push({id:'od2',group:'Les 7',title:'O dennenboom: linkerhand, begin',hands:'flea',rows:[['L:B3 L:B3 L:B3','bas bas bas'],['L:D4 L:G3 L:G3 L:G3','bas bas bas bas'],['L:E3 L:C4 L:B3 L:A3 L:C4 L:B3','']]});
+SONGS.push({id:'od3',group:'Les 7',title:'O dennenboom: samen, begin',hands:'flea',rows:ODA});
+SONGS.push({id:'od4',group:'Les 7',title:'O dennenboom: rechterhand, midden',hands:'flea',rows:[['D5 D5 B4 E5',''],['D5 D5 C5 C5',''],['C5 C5 A4 D5',''],['C5 C5 B4 B4','']]});
+SONGS.push({id:'od5',group:'Les 7',title:'O dennenboom: samen, midden',hands:'flea',rows:ODB});
+SONGS.push({id:'od6',group:'Les 7',title:'O dennenboom: helemaal',hands:'flea',rows:ODA.concat(ODB,ODA)});
 SONGS.push({id:'vv1',group:'Les 5',title:'Vingers 1: rechterhand op zijn plek',hands:'flea',rows:[
   ['R:Ais3 Cis4 Dis4 Fis4','duim wijs middel pink'],['Dis4 Cis4 '+AF+' '+AF,'da da tsjik tsjik'],['Dis4 Cis4 '+AF+' '+AF,'da da tsjik tsjik']]});
 SONGS.push({id:'vv2',group:'Les 5',title:'Vingers 2: rechts schuift van Ais naar B',hands:'flea',rows:[
@@ -250,6 +259,8 @@ SONGS.push({id:'vv3',group:'Les 5',title:'Vingers 3: links springt over',hands:'
 SONGS.push({id:'vv4',group:'Les 5',title:'Vingers 4: samen, regel 1 tot 4',hands:'flea',rows:VD2.slice(0,4)});
 SONGS.push({id:'vv5',group:'Les 5',title:'Vingers 5: samen, regel 5 tot 8',hands:'flea',rows:VD2.slice(4)});
 var INTRO={
+ od2:{text:['<b>Nu de linkerhand alleen: de bas.</b>','De blauwe toetsen zijn voor links. Speel rustig, net als de leraar.','De rechterhand mag even uitrusten.']},
+ od3:{text:['<b>Nu samen!</b>','Rechts speelt de melodie, links de bas. Soms druk je ze <b>tegelijk</b>.','Kijk naar de kleur: <b style="color:#2F6FD0">blauw is links</b>, <b style="color:#B57A00">geel is rechts</b>.']},
  vv1:{R:{1:'Ais',2:'Cis',3:'Dis',5:'Fis'},text:['<b>De rechterhand zoekt zijn huisje.</b>','Duim op de lage zwarte <b>Ais</b>. Wijsvinger op <b>Cis</b>, middelvinger op <b>Dis</b>, pink op <b>Fis</b>.','“da da” = middelvinger, dan wijsvinger.<br>“tsjik” = duim en pink <b>tegelijk</b>.']},
  vv2:{R:{1:'B',2:'Cis',3:'Dis',4:'F'},text:['<b>De duim doet één stapje naar rechts</b>, van de zwarte Ais naar de witte <b>B</b>.','De ringvinger pakt de witte <b>F</b>.','Nu is “tsjik” = duim en ringvinger <b>tegelijk</b>.']},
  vv3:{L:{1:'Ais',2:'Dis',3:'Cis'},text:['<b>Nu de linkerhand! Hij springt als een vlo.</b>','De linkerhand gaat <b>óver</b> de rechterhand heen naar de hoge zwarte toetsen. De rechterhand blijft rustig liggen.','Duim op de hoge <b>Ais</b>, middelvinger op <b>Cis</b>, wijsvinger op <b>Dis</b>.']},
@@ -258,8 +269,8 @@ var INTRO={
 SONGS.push({id:'lees-1',group:'Noten lezen',title:'Rechterhand: E tot B',hands:'ten',read:'E4 F4 G4 A4 B4',rows:[]});
 SONGS.push({id:'lees-2',group:'Noten lezen',title:'Linkerhand: G tot D',hands:'ten',read:'G3 A3 B3 C4 D4',rows:[]});
 SONGS.push({id:'lees-3',group:'Noten lezen',title:'Alle tien toetsen',hands:'ten',read:'G3 A3 B3 C4 D4 E4 F4 G4 A4 B4',rows:[]});
-var SUBS={'Les 5':[['Nu: huiswerk · deel 2, links springt over',['vv1','vv2','vv3','vv4','vv5','vlo3']],['Al geleerd · deel 1',['vlo1','vlo2']],['Later · de rest van de vlooienmars',['vlo4','vlo5','vlo6','vlo7']]]};
-var GROUPS=[['Les 2','één hand, duim op de C'],['Les 3','één hand, duim op de C'],['Les 4','twee handen, duimen op C en D'],['Les 5','zwarte toetsen: de vlooienmars'],['Les 6','tien toetsen: linkerduim op D, rechterduim op E'],['Noten lezen','waar staat de noot op de notenbalk?'],['Thuis oefenen',''],['Papa','']];
+var SUBS={'Les 7':[['Nieuw huiswerk · stap voor stap',['od1','od2','od3','od4','od5','od6']]],'Les 5':[['Nu: huiswerk · deel 2, links springt over',['vv1','vv2','vv3','vv4','vv5','vlo3']],['Al geleerd · deel 1',['vlo1','vlo2']],['Later · de rest van de vlooienmars',['vlo4','vlo5','vlo6','vlo7']]]};
+var GROUPS=[['Les 2','één hand, duim op de C'],['Les 3','één hand, duim op de C'],['Les 4','twee handen, duimen op C en D'],['Les 5','zwarte toetsen: de vlooienmars'],['Les 6','tien toetsen: linkerduim op D, rechterduim op E'],['Les 7','O dennenboom, met twee handen'],['Noten lezen','waar staat de noot op de notenbalk?'],['Thuis oefenen',''],['Papa','']];
 var FLEA={R:{58:1,59:1,61:2,63:3,65:4,66:5},L:{70:1,73:3,75:2}};
 var FING={L:{62:1,60:2,59:3,57:4,55:5},R:{64:1,65:2,67:3,69:4,71:5}},FNAME=['','duim','wijsvinger','middelvinger','ringvinger','pink'];
 SONGS.forEach(function(s){
@@ -444,7 +455,7 @@ function demo(){
   if(c.resume)c.resume().then(go,go);else go();
 }
 /* ---------- Dagtraining: 6 stapjes, 15 tot 20 minuten ---------- */
-var HW={title:'Vlooienmars deel 2: links springt over',given:'3 december',songs:['vv1','vv2','vv3','vv4','vv5','vlo3']};
+var HW={title:'O dennenboom (Les 7)',given:'9 december',songs:['od1','od2','od3','od4','od5','od6']};
 function hwNext(){for(var i=0;i<HW.songs.length;i++)if(bestOf(HW.songs[i])<0.8)return HW.songs[i];return HW.songs[HW.songs.length-1];}
 function hwDone(){return HW.songs.filter(function(id){return bestOf(id)>=0.8;}).length;}
 var TCOL=['#3B7BD6','#D9558E','#2FA36B','#E07A3E','#E0434A','#7B5BD6','#E3A21A'];
@@ -668,8 +679,8 @@ function homeHTML(){
   else if(!(window.isSecureContext&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))
     h+='<div class="warn">Hier kan de app niet naar de piano luisteren. Open hem op de iPad in de app Web MIDI Browser, met de Roland-kabel aan de piano. Hier kun je wel alles bekijken en testen door op de toetsen te tikken.</div>';
   var PAL={'Les 2':['#E3F0FF','#3B7BD6','#1D4E91'],'Les 3':['#E2F6EC','#2FA36B','#155B35'],'Les 4':['#EFE8FF','#7B5BD6','#45308F'],'Les 5':['#FFE9DC','#E07A3E','#8A3B10'],
-    'Les 6':['#FFF4CC','#E3A21A','#6B4A00'],'Noten lezen':['#FDE6F0','#D9558E','#86214F'],'Thuis oefenen':['#E5F5F7','#2E9AA8','#155760'],'Papa':['#EEEFF3','#7A8194','#3B4152']};
-  var sel=store.tab;if(!GROUPS.some(function(G){return G[0]===sel;}))sel='Les 6';
+    'Les 6':['#FFF4CC','#E3A21A','#6B4A00'],'Les 7':['#E3F4E8','#2E8B57','#1E5B3A'],'Noten lezen':['#FDE6F0','#D9558E','#86214F'],'Thuis oefenen':['#E5F5F7','#2E9AA8','#155760'],'Papa':['#EEEFF3','#7A8194','#3B4152']};
+  var sel=store.tab;if(!store.seen7){store.seen7=1;sel=store.tab='Les 7';}if(!GROUPS.some(function(G){return G[0]===sel;}))sel='Les 7';
   var ICON=function(g){var nn=/^Les (\d)/.exec(g);return nn?nn[1]:(g==='Papa'?'P':g==='Noten lezen'?'♪':'⌂');};
   h+='<div class="tabs" role="tablist">';GROUPS.forEach(function(G){var g=G[0],c=PAL[g]||['#fff','#B8BFCC','#1B2236'],on=g===sel;
     h+='<button class="tab" role="tab" aria-selected="'+on+'" data-tab="'+g+'" style="'+(on?'background:'+c[0]+';border-color:'+c[1]+';color:'+c[2]:'')+'"><span class="gnum" style="background:'+c[1]+';color:#fff">'+ICON(g)+'</span>'+(/^Les/.test(g)?g:g==='Thuis oefenen'?'Thuis':g)+'</button>';});
@@ -681,7 +692,7 @@ function homeHTML(){
     sb[1].map(songById).forEach(function(s,k){s._c=c;
       var lr=lastRun(s.id),info=lr?stars(lr.firstTry/lr.total)+' · laatst '+Math.round(100*lr.firstTry/lr.total)+'% goed':'nog niet gespeeld';
       var mini='';s.steps.slice(0,6).forEach(function(st){mini+='<i class="'+(isBlack(st.m[0])?'k':'')+'"></i>';});
-      h+='<button class="song" style="background:'+s._c[0]+';border-color:'+s._c[1]+'55" data-song="'+s.id+'"><b>'+(sb[0]?'<span class="num">'+(k+1)+'</span>':'')+esc(sb[0]?s.title.replace(/^Vlooienmars: /,'').replace(/^Vingers \d: /,''):s.title)+'</b><small>'+(s.read?'12 vragen':s.steps.length+' noten')+(s.hands==='two'||s.hands==='flea'||s.hands==='ten'?' · links en rechts':'')+'</small><span class="stars">'+info+'</span><span class="keys-mini">'+mini+'</span></button>';});});
+      h+='<button class="song" style="background:'+s._c[0]+';border-color:'+s._c[1]+'55" data-song="'+s.id+'"><b>'+(sb[0]?'<span class="num">'+(k+1)+'</span>':'')+esc(sb[0]?s.title.replace(/^[^:]+: /,''):s.title)+'</b><small>'+(s.read?'12 vragen':s.steps.length+' noten')+(s.hands==='two'||s.hands==='flea'||s.hands==='ten'?' · links en rechts':'')+'</small><span class="stars">'+info+'</span><span class="keys-mini">'+mini+'</span></button>';});});
     h+='</div></section>';});
   return h;
 }
@@ -863,7 +874,7 @@ document.addEventListener('click',function(e){
 });
 render();
 if(navigator.requestMIDIAccess)startMidi();
-var APP_VERSION='2026-12-05b';
+var APP_VERSION='2026-12-09a';
 function checkUpdate(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(j&&j.v&&j.v!==APP_VERSION&&!(view.screen==='play'&&!view.done)&&!view.train&&!rec.on)location.replace(location.pathname+'?v='+encodeURIComponent(j.v));}).catch(function(){});}
 checkUpdate();document.addEventListener('visibilitychange',function(){if(!document.hidden)checkUpdate();});
