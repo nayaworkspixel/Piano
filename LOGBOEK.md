@@ -161,3 +161,17 @@ USB in de iPad. Bovenaan de app staat dan "Piano verbonden: UM-ONE".
 - In de app 6 stapjes: rechterhand begin, linkerhand begin, samen begin, rechterhand midden, samen midden, helemaal.
 - Nieuw huiswerk op de oranje kaart: O dennenboom (Les 7). Het tabblad Les 7 gaat de eerste keer vanzelf open.
 - Open vraag: de leraar zei dat er noten "helemaal verkeerd" zijn. Nog uitzoeken welk liedje.
+
+### 19 december 2026
+- Video van de leraar: het vervolg van de vlooienmars, 3 keer gespeeld (langzaam, snel, supersnel; de laatste keer een octaaf hoger).
+  Noten uit het geluid gehaald; de drie keren komen met elkaar overeen.
+- Het vervolg is "bom-tsjik": links een bastoon, rechts een akkoord, om en om.
+  - Fis – Ais-akkoord – Cis – Ais-akkoord (2x)
+  - trapje links: Fis F Fis G Gis, dan het B-akkoord
+  - Gis – B-akkoord – Cis – B-akkoord (2x)
+  - trapje links: Gis G Gis Ais Fis, en het Ais-akkoord om af te sluiten
+  - Op de video speelt alleen de linkerhand het trapje; de rechterhand rust dan.
+- Dit vervangt het oude "middenstuk" in de app (waarschijnlijk wat de leraar "helemaal verkeerd" noemde). Ook "helemaal" gebruikt nu dit vervolg.
+- Les 5 in de app: nieuw blok "het vervolg" met 6 stapjes (bas alleen, Ais-akkoord, trapje, B-akkoord, trapje terug, helemaal), met uitlegschermen.
+- Huiswerk-kaart: nu het vervolg (19 dec). O dennenboom blijft in de dagtraining als "Liedje van de les".
+- Wissel, slot en helemaal staan onder "Later · nog niet nagekeken door de leraar".

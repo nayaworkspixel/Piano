@@ -176,11 +176,11 @@ var VD1=[[A,tj],[A,tj],['Dis4 Cis4 Fis3 '+AF+' Dis3 '+AF,tjs],['Cis3 '+BF+' '+BF
 var VD1R=[['Fis3 '+AF+' '+AF,'BOM tsjik tsjik']].concat(VD1.slice(1));
 var VD2=[['Dis4 Cis4 L:Ais4 '+AF+' '+AF,hi],['Dis4 Cis4 L:Ais4 '+AF+' '+AF,hi],['Dis4 Cis4 L:Ais4 '+AF+' L:Cis5 '+AF,his],['L:Dis5 '+BF+' '+BF,'HOOG tsjik tsjik'],
   ['Dis4 Cis4 L:Dis5 '+BF+' '+BF,hi],['Dis4 Cis4 L:Dis5 '+BF+' '+BF,hi],['Dis4 Cis4 L:Dis5 '+BF+' L:Cis5 '+BF,his],['L:Ais4 '+AF+' '+AF,'HOOG tsjik tsjik']];
-var VMID=[['Dis4 Cis4 '+W(AF,'Fis3 Dis3 Cis3 Dis3'),'da da'],[W(AF,'Fis3 Dis3 Cis3 Dis3'),''],[W(AF,'Fis3 Dis3 Cis3 Dis3'),''],
-  [W(BF,'F3 F3 F3')+' Dis4 Cis4','tsjik tsjik tsjik da da'],[W(BF,'F3 Dis3 Cis3 Dis3'),''],[W(BF,'F3 Dis3 Cis3 Dis3'),''],[W(BF,'F3 Dis3 Cis3 Dis3'),''],
-  [W(AF,'Fis3 Fis3 Fis3')+' Dis4 Cis4','tsjik tsjik tsjik da da'],[W(AF,'Ais4 Cis5 Dis5 Cis5'),'hoog'],[W(AF,'Ais4 Cis5 Dis5 Cis5'),''],[W(AF,'Ais4 Cis5 Dis5 Cis5'),''],
-  [W(BF,'B4 B4 B4')+' Dis4 Cis4','tsjik tsjik tsjik da da'],[W(BF,'B4 Cis5 Dis5 Cis5'),''],[W(BF,'B4 Cis5 Dis5 Cis5'),''],[W(BF,'B4 Cis5 Dis5 Cis5'),''],
-  [W(AF,'Ais4 Ais4 Ais4')+' Dis4 Cis4','tsjik tsjik tsjik da da']];
+var BT=function(b1,ch,b2){return 'L:'+b1+' '+ch+' L:'+b2+' '+ch;};
+var VMID=[[BT('Fis3',AF,'Cis3'),'bom tsjik bom tsjik'],[BT('Fis3',AF,'Cis3'),'bom tsjik bom tsjik'],
+  ['L:Fis3 L:F3 L:Fis3 L:G3 L:Gis3 '+BF,'Fis F Fis G Gis tsjik'],
+  [BT('Gis3',BF,'Cis3'),'bom tsjik bom tsjik'],[BT('Gis3',BF,'Cis3'),'bom tsjik bom tsjik'],
+  ['L:Gis3 L:G3 L:Gis3 L:Ais3 L:Fis3 '+AF,'Gis G Gis Ais Fis tsjik']];
 var VWIS=[['Fis3 '+AF+' Cis3 '+AF+' Fis3 '+AF+' Cis3 '+AF,'BOM tsjik BOM tsjik BOM tsjik BOM tsjik'],['Fis3 '+AF+' F3 Fis3 '+AF+' G3 Gis3 '+BF+' '+BF+' Dis4 Cis4','BOM tsjik op stap tsjik op stap tsjik tsjik da da'],
   ['Gis3 '+BF+' Cis3 '+BF+' Gis3 '+BF+' Cis3 '+BF+' Gis3 '+BF,'BOM tsjik BOM tsjik BOM tsjik BOM tsjik BOM tsjik'],['G3 Gis3 '+BF+' A3 Ais3 '+AF+' '+AF+' Dis4 Cis4','op stap tsjik op stap tsjik tsjik da da']];
 var VSLOT=[['Cis5 Dis5/Dis4 Cis5 Fis5/Fis4 Fis5 Dis5/Dis4 Dis5 Cis5/Cis4 Cis5',''],['Ais4/Ais3 Ais4 Fis4/Fis3 Fis4 Dis4/Dis3 Dis4 Cis4/Cis3 Cis4 Ais3/Ais2 Cis4 D4/B2 R:B3',''],[AF+'/Fis2 L:Fis1','slot!']];
@@ -203,7 +203,7 @@ var SONGS=[
   ['Cis3 '+BF+' '+BF,'BOM tsjik tsjik'],['Dis4 Cis4 Cis3 '+BF+' '+BF,'da da BOM tsjik tsjik'],['Dis4 Cis4 Cis3 '+BF+' '+BF,'da da BOM tsjik tsjik'],
   ['Dis4 Cis4 Cis3 '+BF+' Dis3 '+BF,'da da BOM tsjik bom tsjik'],['Fis3 '+AF+' '+AF,'BOM tsjik tsjik']]},
  {id:'vlo3',group:'Les 5',title:'Vlooienmars: deel 2 (links springt over)',hands:'flea',rows:VD2},
- {id:'vlo4',group:'Les 5',title:'Vlooienmars: middenstuk',hands:'flea',rows:VMID},
+ {id:'vlo4',group:'Les 5',title:'Vlooienmars: vervolg helemaal',hands:'flea',rows:VMID},
  {id:'vlo5',group:'Les 5',title:'Vlooienmars: wissel',hands:'flea',rows:VWIS},
  {id:'vlo6',group:'Les 5',title:'Vlooienmars: slot',hands:'flea',rows:VSLOT},
  {id:'vlo7',group:'Les 5',title:'Vlooienmars: helemaal',hands:'flea',rows:[].concat(VD1,VD2,VMID,VWIS,VD1R,VD2,VSLOT)},
@@ -250,6 +250,11 @@ SONGS.push({id:'od3',group:'Les 7',title:'O dennenboom: samen, begin',hands:'fle
 SONGS.push({id:'od4',group:'Les 7',title:'O dennenboom: rechterhand, midden',hands:'flea',rows:[['D5 D5 B4 E5',''],['D5 D5 C5 C5',''],['C5 C5 A4 D5',''],['C5 C5 B4 B4','']]});
 SONGS.push({id:'od5',group:'Les 7',title:'O dennenboom: samen, midden',hands:'flea',rows:ODB});
 SONGS.push({id:'od6',group:'Les 7',title:'O dennenboom: helemaal',hands:'flea',rows:ODA.concat(ODB,ODA)});
+SONGS.push({id:'ve1',group:'Les 5',title:'Vervolg 1: alleen de bas (links)',hands:'flea',rows:[['L:Fis3 L:Cis3 L:Fis3 L:Cis3','bom bom bom bom'],['L:Fis3 L:F3 L:Fis3 L:G3 L:Gis3','Fis F Fis G Gis'],['L:Gis3 L:Cis3 L:Gis3 L:Cis3','bom bom bom bom'],['L:Gis3 L:G3 L:Gis3 L:Ais3 L:Fis3','Gis G Gis Ais Fis']]});
+SONGS.push({id:'ve2',group:'Les 5',title:'Vervolg 2: bom-tsjik met het Ais-akkoord',hands:'flea',rows:VMID.slice(0,2)});
+SONGS.push({id:'ve3',group:'Les 5',title:'Vervolg 3: het trapje omhoog',hands:'flea',rows:[VMID[1],VMID[2]]});
+SONGS.push({id:'ve4',group:'Les 5',title:'Vervolg 4: bom-tsjik met het B-akkoord',hands:'flea',rows:VMID.slice(3,5)});
+SONGS.push({id:'ve5',group:'Les 5',title:'Vervolg 5: trapje en terug naar huis',hands:'flea',rows:VMID.slice(4,6)});
 SONGS.push({id:'vv1',group:'Les 5',title:'Vingers 1: rechterhand op zijn plek',hands:'flea',rows:[
   ['R:Ais3 Cis4 Dis4 Fis4','duim wijs middel pink'],['Dis4 Cis4 '+AF+' '+AF,'da da tsjik tsjik'],['Dis4 Cis4 '+AF+' '+AF,'da da tsjik tsjik']]});
 SONGS.push({id:'vv2',group:'Les 5',title:'Vingers 2: rechts schuift van Ais naar B',hands:'flea',rows:[
@@ -259,6 +264,9 @@ SONGS.push({id:'vv3',group:'Les 5',title:'Vingers 3: links springt over',hands:'
 SONGS.push({id:'vv4',group:'Les 5',title:'Vingers 4: samen, regel 1 tot 4',hands:'flea',rows:VD2.slice(0,4)});
 SONGS.push({id:'vv5',group:'Les 5',title:'Vingers 5: samen, regel 5 tot 8',hands:'flea',rows:VD2.slice(4)});
 var INTRO={
+ ve1:{text:['<b>Het vervolg van de vlooienmars!</b> De linkerhand speelt de bas: bom … bom …','Eerst <b>Fis</b> en <b>Cis</b> om en om. Dan een trapje: <b>Fis F Fis G Gis</b>.','Daarna <b>Gis</b> en <b>Cis</b> om en om, en het trapje terug: <b>Gis G Gis Ais Fis</b>.']},
+ ve2:{R:{1:'Ais',5:'Fis'},text:['<b>Bom – tsjik – bom – tsjik.</b>','Links speelt de bas (<b style="color:#2F6FD0">blauw</b>). Rechts drukt het akkoord: duim op <b>Ais</b> en pink op <b>Fis</b> tegelijk (<b style="color:#B57A00">geel</b>).','Om en om, net als een klok die tikt.']},
+ ve4:{R:{1:'B',4:'F'},text:['<b>Nu het B-akkoord.</b>','Rechterduim op de witte <b>B</b>, ringvinger op de witte <b>F</b>.','Links speelt <b>Gis</b> en <b>Cis</b> om en om.']},
  od2:{text:['<b>Nu de linkerhand alleen: de bas.</b>','De blauwe toetsen zijn voor links. Speel rustig, net als de leraar.','De rechterhand mag even uitrusten.']},
  od3:{text:['<b>Nu samen!</b>','Rechts speelt de melodie, links de bas. Soms druk je ze <b>tegelijk</b>.','Kijk naar de kleur: <b style="color:#2F6FD0">blauw is links</b>, <b style="color:#B57A00">geel is rechts</b>.']},
  vv1:{R:{1:'Ais',2:'Cis',3:'Dis',5:'Fis'},text:['<b>De rechterhand zoekt zijn huisje.</b>','Duim op de lage zwarte <b>Ais</b>. Wijsvinger op <b>Cis</b>, middelvinger op <b>Dis</b>, pink op <b>Fis</b>.','“da da” = middelvinger, dan wijsvinger.<br>“tsjik” = duim en pink <b>tegelijk</b>.']},
@@ -269,7 +277,7 @@ var INTRO={
 SONGS.push({id:'lees-1',group:'Noten lezen',title:'Rechterhand: E tot B',hands:'ten',read:'E4 F4 G4 A4 B4',rows:[]});
 SONGS.push({id:'lees-2',group:'Noten lezen',title:'Linkerhand: G tot D',hands:'ten',read:'G3 A3 B3 C4 D4',rows:[]});
 SONGS.push({id:'lees-3',group:'Noten lezen',title:'Alle tien toetsen',hands:'ten',read:'G3 A3 B3 C4 D4 E4 F4 G4 A4 B4',rows:[]});
-var SUBS={'Les 7':[['Nieuw huiswerk · stap voor stap',['od1','od2','od3','od4','od5','od6']]],'Les 5':[['Nu: huiswerk · deel 2, links springt over',['vv1','vv2','vv3','vv4','vv5','vlo3']],['Al geleerd · deel 1',['vlo1','vlo2']],['Later · de rest van de vlooienmars',['vlo4','vlo5','vlo6','vlo7']]]};
+var SUBS={'Les 7':[['Nieuw huiswerk · stap voor stap',['od1','od2','od3','od4','od5','od6']]],'Les 5':[['Nieuw (19 december) · het vervolg, zoals de leraar het speelt',['ve1','ve2','ve3','ve4','ve5','vlo4']],['Deel 2 · links springt over',['vv1','vv2','vv3','vv4','vv5','vlo3']],['Deel 1',['vlo1','vlo2']],['Later · nog niet nagekeken door de leraar',['vlo5','vlo6','vlo7']]]};
 var GROUPS=[['Les 2','één hand, duim op de C'],['Les 3','één hand, duim op de C'],['Les 4','twee handen, duimen op C en D'],['Les 5','zwarte toetsen: de vlooienmars'],['Les 6','tien toetsen: linkerduim op D, rechterduim op E'],['Les 7','O dennenboom, met twee handen'],['Noten lezen','waar staat de noot op de notenbalk?'],['Thuis oefenen',''],['Papa','']];
 var FLEA={R:{58:1,59:1,61:2,63:3,65:4,66:5},L:{70:1,73:3,75:2}};
 var FING={L:{62:1,60:2,59:3,57:4,55:5},R:{64:1,65:2,67:3,69:4,71:5}},FNAME=['','duim','wijsvinger','middelvinger','ringvinger','pink'];
@@ -455,7 +463,7 @@ function demo(){
   if(c.resume)c.resume().then(go,go);else go();
 }
 /* ---------- Dagtraining: 6 stapjes, 15 tot 20 minuten ---------- */
-var HW={title:'O dennenboom (Les 7)',given:'9 december',songs:['od1','od2','od3','od4','od5','od6']};
+var HW={title:'Vlooienmars: het vervolg (bom-tsjik)',given:'19 december',songs:['ve1','ve2','ve3','ve4','ve5','vlo4']};
 function hwNext(){for(var i=0;i<HW.songs.length;i++)if(bestOf(HW.songs[i])<0.8)return HW.songs[i];return HW.songs[HW.songs.length-1];}
 function hwDone(){return HW.songs.filter(function(id){return bestOf(id)>=0.8;}).length;}
 var TCOL=['#3B7BD6','#D9558E','#2FA36B','#E07A3E','#E0434A','#7B5BD6','#E3A21A'];
@@ -471,7 +479,7 @@ function bestOf(id){var b=-1;prof().runs.forEach(function(x){if(x.song===id&&pct
 function buildPlan(){
   var dn=dnum(),les6=['slaap-10','sint-10','jingle-10','jacob-10','hb-10'],vlo=['vlo1','vlo2','vv1','vv2','vv3','vv4','vv5','vlo3','vlo4','vlo5','vlo6','vlo7'];
   var v=hwNext();
-  var s6=les6[dn%5],lees=['lees-1','lees-2','lees-3'][dn%3],used=['tien-warm',lees,s6,v],cand=[];
+  var od=['od1','od2','od3','od4','od5','od6'],s6=null;for(var q=0;q<od.length;q++)if(bestOf(od[q])<0.8){s6=od[q];break;}if(!s6)s6=dn%2?'od6':les6[dn%5];var lees=['lees-1','lees-2','lees-3'][dn%3],used=['tien-warm',lees,s6,v],cand=[];
   SONGS.forEach(function(x){if(x.read||x.group==='Papa'||x.id==='vlo7'||used.indexOf(x.id)>=0)return;var lr=lastRun(x.id);if(lr)cand.push([pct(lr),x.id]);});
   cand.sort(function(a,b){return a[0]-b[0];});
   var hard=cand.length&&cand[0][0]<0.95?cand[0][1]:les6[(dn+2)%5];
@@ -699,7 +707,7 @@ function homeHTML(){
 function handSVG(side,labels){
   var col=side==='L'?'#2F6FD0':'#F2B33D',tx=side==='L'?'#fff':'#5A3E00',W=190;
   var F=[{n:1,x:30,b:150,l:62,r:-48},{n:2,x:66,b:118,l:88,r:-9},{n:3,x:98,b:114,l:98,r:0},{n:4,x:130,b:118,l:88,r:8},{n:5,x:158,b:128,l:68,r:18}];
-  var mx=function(x){return side==='L'?W-x:x;},o='<svg width="190" height="240" viewBox="0 -24 190 264" aria-hidden="true">';
+  var mx=function(x){return side==='L'?W-x:x;},o='<svg width="240" height="240" viewBox="-25 -24 240 264" aria-hidden="true">';
   o+='<rect x="'+(side==='L'?W-172:18)+'" y="108" width="154" height="122" rx="46" fill="'+col+'"></rect>';
   var tips=[];
   F.forEach(function(f){var x=mx(f.x),r=(side==='L'?-f.r:f.r)*Math.PI/180;var tx2=x+Math.sin(r)*f.l,ty2=f.b-Math.cos(r)*f.l;tips.push([f.n,tx2,ty2]);
@@ -874,7 +882,7 @@ document.addEventListener('click',function(e){
 });
 render();
 if(navigator.requestMIDIAccess)startMidi();
-var APP_VERSION='2026-12-09a';
+var APP_VERSION='2026-12-19a';
 function checkUpdate(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(j&&j.v&&j.v!==APP_VERSION&&!(view.screen==='play'&&!view.done)&&!view.train&&!rec.on)location.replace(location.pathname+'?v='+encodeURIComponent(j.v));}).catch(function(){});}
 checkUpdate();document.addEventListener('visibilitychange',function(){if(!document.hidden)checkUpdate();});
