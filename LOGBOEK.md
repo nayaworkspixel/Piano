@@ -175,3 +175,4 @@ USB in de iPad. Bovenaan de app staat dan "Piano verbonden: UM-ONE".
 - Les 5 in de app: nieuw blok "het vervolg" met 6 stapjes (bas alleen, Ais-akkoord, trapje, B-akkoord, trapje terug, helemaal), met uitlegschermen.
 - Huiswerk-kaart: nu het vervolg (19 dec). O dennenboom blijft in de dagtraining als "Liedje van de les".
 - Wissel, slot en helemaal staan onder "Later · nog niet nagekeken door de leraar".
+- 20 dec: bevestigd door papa: deel 1 en deel 2 kloppen en blijven zoals ze zijn. De video van 19 dec is het vervolg dat erna komt.
