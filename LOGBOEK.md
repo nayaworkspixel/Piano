@@ -176,3 +176,5 @@ USB in de iPad. Bovenaan de app staat dan "Piano verbonden: UM-ONE".
 - Huiswerk-kaart: nu het vervolg (19 dec). O dennenboom blijft in de dagtraining als "Liedje van de les".
 - Wissel, slot en helemaal staan onder "Later · nog niet nagekeken door de leraar".
 - 20 dec: bevestigd door papa: deel 1 en deel 2 kloppen en blijven zoals ze zijn. De video van 19 dec is het vervolg dat erna komt.
+- 20 dec: Yavuz kent deel 1 en 2 nu helemaal. In Les 5 staan de losse stapjes daarvan niet meer;
+  er is één oefening "deel 1 en 2 achter elkaar" onder "Al geleerd". De dagtraining kiest die losse stapjes ook niet meer.
